@@ -1,0 +1,32 @@
+\usepackage{amsmath}
+\ifacmformat\else\usepackage{amssymb}\fi
+\usepackage{booktabs,tabularx,array}
+\ifacmformat\else\usepackage{longtable}\fi
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{xurl}
+\ifacmformat\else
+  \usepackage{xcolor}
+  \usepackage{hyperref}
+\fi
+\definecolor{ink}{HTML}{17324D}
+\definecolor{teal}{HTML}{176B70}
+\definecolor{pale}{HTML}{EEF5F6}
+\definecolor{reasonfill}{HTML}{E8EDF6}
+\definecolor{actionfill}{HTML}{E9F2EE}
+\definecolor{cautionfill}{HTML}{FBF0D9}
+\definecolor{quiet}{HTML}{52616B}
+\input{figures/styles}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={\PaperTitle},pdfauthor={\AuthorName},pdfsubject={LLM agents; agent reliability; failure recovery},pdfkeywords={LLM agents, mobile agents, tool calling, agent reliability, idempotency, retry, reconciliation, duplicate side effects, lost acknowledgements, intent graphs, device capability contracts}}
+\newcommand{\sys}{HiOS}
+\newcommand{\IR}{\mathcal{G}}
+\newcommand{\pending}{\textemdash}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},xleftmargin=2pt,xrightmargin=2pt}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}

@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "date": "2026-10-25",
+  "study": "Exploratory device-contract conformance study, not a benchmark of agent quality or performance",
+  "scenario_count": 27,
+  "policies": ["portable_replay", "bind_once", "device_contract"],
+  "profiles": "Four synthetic execution profiles: API schema 1, a foreground web adapter, API schema 2 with a low-power restriction, and a profile without a send adapter. Every profile assumes a local foundation model is available and remote credentials are configured.",
+  "workflow": "Explicit synthetic receipt payload, optional reasoning-boundary marker, archive, send, independent goal check. The marker tests model-route eligibility only; no model is invoked and no generated output is simulated.",
+  "events": "Changes before a reasoning marker or after archive commit; profile/schema/account changes, permission loss, service/network loss, foreground loss, resource eligibility, deadline expiry, unresolved prior commit, and changed task bindings.",
+  "oracle": "Separate fixture requirement checks at every attempted dispatch and full-payload checks over actual synthetic writes. Hand-authored expected terminal states for the device-contract policy are included in the scenario data.",
+  "metrics": ["verified completion", "ineligible dispatch attempts", "wrong-payload writes", "pending", "handoff", "infeasible", "clarification", "failed", "profile rebindings"],
+  "limits": ["synthetic profiles are not physical phone models", "all cases are selected conformance probes, not independent workload samples", "no latency, energy, token or monetary cost is measured", "diagnostic controls are not competitive agent baselines", "the policy sees the changed state before dispatch; there is no atomic protection against subsequent external changes", "JSON reconstruction is not OS crash or power-loss durability", "separate oracle code is not external validation"]
+}

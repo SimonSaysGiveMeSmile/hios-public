@@ -1,0 +1,107 @@
+\section{Framework Specialization and Execution}
+\label{sec:design}
+Figure~\ref{fig:architecture} separates portable intent, device specialization, and guarded execution. This section specifies the complete framework; Section~\ref{sec:implementation} distinguishes the native prototype, the executable reference layer, and unimplemented extensions.
+
+\begin{figure*}[t]
+\centering
+\input{figures/runtime}
+\ifacmformat
+\Description{A portable intent graph passes through device specialization to a device-bound plan and guarded executor. A device profile supplies adapters, schemas, and authorized scopes. Live state supplies permissions, resource eligibility, foreground status, and service reachability. Checkpoints retain verified work and outstanding obligations.}
+\fi
+\caption{Device-specific framework. A reusable intention becomes an executable plan only after adapter binding and compatibility checks. In the specification, live conditions are rechecked at inference, action, and resumption boundaries. The specialization and admission layer has a synthetic reference implementation; native integration and calibrated resource selection remain pending.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Compile intent once, resolve uncertainty when needed}
+The compiler first normalizes explicit arguments, retrieves candidate templates, and checks whether a registered deterministic interpretation applies. A deterministic path is appropriate only when it resolves the requested semantics with sufficient specificity; a keyword match alone is insufficient for ambiguous requests. A compact local-model call can fill typed slots or select a candidate. A remote model is an available escalation when the connection, user constraints, and estimated value justify it.
+
+Generated output enters the runtime through a schema validator. Guided generation can reduce structural failures, but it cannot establish that an action is semantically appropriate~\cite{appletools}. Validation checks registered tool names, argument types, required dependencies, capability requirements, finite size, and acyclicity. It rejects undeclared output references and checks that required goal predicates have a producer or an explicit unresolved obligation. A model cannot grant itself a permission by writing a capability into its output.
+
+Plans contain stable decisions and symbolic references, not guesses about unseen screen coordinates or future service results. For example, a file identifier returned by an extraction step is bound to a later persistence operation. If a website changes its form or a service returns several possible recipients, the executor stops at that observation boundary and requests a small repair or clarification. It need not regenerate already verified work.
+
+\subsection{Reuse with explicit invalidation}
+A reusable fragment contains a parameter schema, dependencies, action contracts, compatible interface versions, a provenance record, and validation statistics stratified by relevant conditions. Retrieval produces candidates; it does not authorize execution. Eligibility requires valid argument bindings, current preconditions, appropriate permissions, and compatible versions. A semantically similar request can still require a different destination, time zone, account, or side-effect policy.
+
+Successful execution can nominate a fragment for reuse, but successful tool return values alone do not qualify it. Promotion requires independent postcondition checks and removal of instance-specific state. The runtime retains the distinction between a template and a past trace. It invalidates or quarantines a template when a schema changes, its oracle becomes unavailable, or drift causes repeated verification failures. A bounded cache prevents unlimited growth and reports retrieval overhead.
+
+Reuse has an amortization cost. Let $C_b$ be one-time construction and qualification cost, $C_f$ the cost of executing a comparable task with fresh reasoning, and $C_r$ the cost of binding, validating, and executing a reused fragment, including expected repair. Under stationary costs and comparable completion quality, reuse is cheaper after $n$ executions if and only if
+\begin{equation}
+C_b+nC_r<nC_f,
+\qquad n>\frac{C_b}{C_f-C_r},\quad C_f>C_r.
+\label{eq:reuse}
+\end{equation}
+This is a break-even condition under the stated assumptions, not a measured result. Frequent interface changes or rare tasks can prevent amortization. Evaluation must therefore include cold construction, warm reuse, and drift separately.
+
+\subsection{A controller with bounded overhead}
+The first native integration should use a transparent rule policy and measured cost tables. Thermal and low-power notifications, path changes, execution outcomes, and explicit phase boundaries trigger reconsideration. The controller should not query a language model merely to decide whether the phone is hot. It samples public resource signals at a bounded rate and uses hysteresis to avoid repeatedly switching modes when a signal oscillates.
+
+At each boundary, the controller updates the feasibility mask, then compares the remaining costs of eligible options. It can continue a validated local operation, request local interpretation, use remote interpretation, or checkpoint and defer. Remote reasoning is not an automatic response to thermal pressure: connection quality, radio activity, remaining deadline, data constraints, and whether the action itself requires the network all matter. Likewise, low battery does not imply that local inference is the cheapest choice.
+
+A learned cost or success estimator is a later, separately evaluated extension. It may use held-out calibration data and conservative bounds; unsupported contexts fall back to the rule policy. Updates from completed tasks must be versioned and restricted to training or explicitly declared online-adaptation protocols. Benchmark test outcomes must not quietly populate a reusable skill library for later test cases. Neither exploration on real side effects nor a claim of optimality is required for the initial paper.
+
+For a concrete first policy, unsupported actions are rejected before cost ranking; remote options are removed when their required service is unavailable; and new discretionary local inference is suspended in the critical thermal category. Among the remaining options, a valid bound fragment competes with fresh reasoning using the same estimated continuation costs. Missing semantic information triggers a bounded local call, remote escalation, or clarification according to calibrated capability and budget checks. If no option meets those checks, the obligation remains pending or is handed off. Thresholds for battery reserve, hysteresis duration, prediction confidence, and maximum repair count are explicit configuration values fixed before the final evaluation. The reference implementation tests the eligibility subset and device rebinding. The calibrated remaining-cost selector and its thresholds remain to be implemented and measured.
+
+Figure~\ref{fig:resource-policy} makes the ordering explicit: feasibility filtering precedes cost ranking, and a preflight check protects against conditions changing between selection and dispatch.
+
+\ifacmformat\else
+\input{figures/resource-policy-figure}
+\fi
+
+\begin{algorithm}[t]
+\caption{Execution at observation boundaries (proposed)}
+\label{alg:runtime}
+\begin{algorithmic}[1]
+\Require Request $u$, tool registry $\mathcal R$, profile $\mathcal D$, budgets $B$
+\State $(G,g,x)\gets\Call{CompileOrBind}{u,\mathcal R}$
+\State \Call{Validate}{$G,g,\mathcal R$}
+\State $(G_{\mathcal D},\sigma)\gets\Call{Specialize}{G,x,\mathcal D}$
+\While{required obligations remain}
+  \State $(\mathcal D_t,s_t)\gets\Call{Observe}{\,}$
+  \State \Call{ReconcileAndRetainVerified}{$G_{\mathcal D},s_t$}
+  \State $(G_{\mathcal D},\sigma)\gets\Call{RebindIfIncompatible}{G_{\mathcal D},x,\sigma,\mathcal D_t}$
+  \State $V_r\gets\Call{ReadyNodes}{G_{\mathcal D},s_t}$
+  \State $F\gets\Call{FeasibleOptions}{V_r,\mathcal D_t,s_t,\mathcal R,B}$
+  \If{$F$ has no executable option}
+    \State \Return \Call{CheckpointOrStop}{$G_{\mathcal D},g,s_t,B$}
+  \EndIf
+  \State $o\gets\Call{SelectBoundedCost}{F,G_{\mathcal D},s_t,B}$
+  \If{not \Call{CompatibleAuthorizedEligible}{$o,\sigma,\mathcal D_t,s_t$}}
+    \State \Return \Call{CheckpointOrStop}{$G_{\mathcal D},g,s_t,B$}
+  \EndIf
+  \If{$o$ requires reasoning}
+    \State $\Delta G\gets\Call{ResolveBoundary}{o,s_t}$
+    \State \Call{ValidateSpecializeAndSplice}{$G_{\mathcal D},\Delta G,\mathcal R,\mathcal D_t$}
+  \Else
+    \State \Call{PreflightAndLog}{$o,\mathcal D_t,s_t$}
+    \State $y\gets\Call{Execute}{o}$
+    \State $q\gets\Call{Verify}{o,y}$
+    \State \Call{CommitOrRepair}{$G_{\mathcal D},o,q$}
+  \EndIf
+  \State \Call{DebitCosts}{B}
+\EndWhile
+\State \Return \Call{VerifyGoal}{g}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Ordering, side effects, and recovery}
+Graph independence is necessary but not sufficient for parallel execution. Two nodes can be logically independent and still share a single foreground page, a UI navigation stack, or a mutable record. Nodes therefore declare resource locks or conflict domains. The initial executor may remain sequential; any parallel extension must enforce both dependency readiness and resource exclusion. Higher concurrency also requires a fresh cost estimate because it can increase memory contention or thermal pressure.
+
+Before a state-changing action, the runtime persists an attempt identifier and, where supported, an idempotency key. After execution, it records a verified commit and the resulting object identifier. If the application is suspended or the connection fails after dispatch, the action enters an \emph{unknown-commit} state. The runtime queries the destination for the expected effect before retrying. An empty current snapshot is insufficient if an earlier request can still commit: reconciliation needs a settled result, an effective cancellation or fencing mechanism, or another backend-specific retry guarantee. A verified present record also needs the relevant outstanding-attempt obligations resolved before a stable completion claim. When reconciliation is impossible, it requests a handoff rather than assuming that the action failed safely. There is no general exactly-once guarantee across arbitrary external services.
+
+Figure~\ref{fig:recovery} separates an interrupted attempt from an established failure. A missing response cannot by itself authorize a repeated write.
+
+\ifacmformat\else
+\input{figures/recovery-figure}
+\fi
+
+Retries have explicit limits on attempts, time, and inference. Repair preserves verified outputs whose dependencies and assumptions remain valid. A compensating operation, when available, is itself an observable action with its own failure modes; it is not described as a universal rollback. Pending work resumes only after rechecking permissions, versions, freshness requirements, and the relevant resource condition. iOS background-execution limits mean that a checkpoint is a resumable obligation, not a promise of unattended continuous execution.
+
+\subsection{Verification remains mandatory}
+Every required action has an evidence level: an independently queried state, a validated tool receipt, or weaker observational evidence such as a UI change. The runtime records this level and does not silently replace a required state check with a cheaper model judgment. Generated assertions of success are not independent evidence. When only visual evidence exists, the benchmark needs an external oracle or must report a weaker evaluation category.
+
+Content obtained from documents, pages, and tool responses is observation data. It cannot alter the user's authorized destination, expand permissions, or waive a required check. Any proposed change to those fields returns to intent validation. This boundary matters for ordinary extraction errors as well as adversarial content, and should be exercised with synthetic fixtures.
+
+An elementary invariant explains the value of this discipline. If a node is marked committed only after its postcondition is established, and every successor consumes only committed typed outputs, then, by induction over the executed topological order, each consumed output has the declared verification evidence. This does not prove that the oracle is complete, that external state remains unchanged afterward, or that the graph correctly expresses the user's intent. Those remain distinct validation obligations.
+
+\subsection{Illustrative offline-to-online workflow}
+Consider a synthetic receipt already available to the app, with an explicitly specified local archive and remote destination. Extraction and local persistence may be feasible offline. Transmission is not. The runtime can commit the archive operation, record its identifier, and checkpoint the upload obligation. On reconnection it checks whether a prior transmission committed, validates the destination, and resumes only the outstanding action. The user-visible result remains partial until the remote postcondition is observed. This is a design example, not an observed trace or an existing end-to-end capability claim.

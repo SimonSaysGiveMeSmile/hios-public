@@ -1,0 +1,27 @@
+{
+  "checked_date": "2026-10-25",
+  "pricing_unit": "USD per million tokens, standard global endpoint; no hosted tools",
+  "cost_definition": "Conservative list-price upper estimate, not a reconciled provider invoice. All input uses the highest listed cache-write rate; output includes reported reasoning tokens.",
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "input_upper_per_million": 5.0,
+      "output_per_million": 10.0,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "api_version": "2026-10-21",
+      "input_upper_per_million": 4.0,
+      "output_per_million": 10.0,
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    }
+  ],
+  "endpoint_policy": "official_only"
+}

@@ -1,0 +1,36 @@
+\section{Implementation and Evidence Boundaries}
+\label{sec:implementation}
+We inspected selected working-tree files of the existing \sys{} iOS application on 22 October 2026. The repository HEAD was \texttt{9fb8d526bc6f}; a separate manifest records full content hashes because a commit identifier alone does not identify uncommitted file contents. This is a static source audit. It does not establish successful execution, benchmark accuracy, or measured power behavior.
+
+The device-contract reference added for this study is a separate implementation. It encodes versioned API/web bindings, profile fingerprints, explicit argument rebinding, local/cloud eligibility, and preflight after a verified prefix. Its source, selected scenarios, and trace analyzer are packaged under \path{experiments/device_contract/}. It makes the central specialization layer executable for synthetic fixtures; it does not implement an iOS resource monitor, a semantic model, or a calibrated cost estimator. Table~\ref{tab:status} continues to describe the native application rather than attributing the reference layer to that app.
+
+The planner contains deterministic native-tool paths, on-device model classification and planning, and cloud fallback. The Foundation Models wrapper primarily consumes generated strings; the inspected paths should not be described as a fully typed intent compiler. TaskGraph contains nodes and dependencies, cycle checks, and topological ordering. Its main executor iterates over an ordered node list sequentially. A DAG representation therefore exists, but graph parallelism is not an implemented performance result.
+
+Workflow recording stores tool sequences and arguments. Similarity lookup uses string containment, and prior workflows can inform planning. This is useful scaffolding but does not constitute versioned, contract-checked graph instantiation. Battery level appears in context. The inspected source did not establish a policy driven by thermal state, low-power mode, measured energy, or network-path changes. Fixed offline/online modes and fallback logic should not be presented as continuous resource adaptation.
+
+Verification combines browser predicates, tool receipts, and model judgments. The cloud goal verifier prioritizes negative verdicts, whereas the Foundation Models helper accepts positive substrings such as \texttt{ACHIEVED}, including when negated. Native actions can rely on tool-reported outcomes; the headless harness combines completion state with response keywords. These paths do not independently establish all goal predicates. This audit identifies possible false positives without estimating their frequency. Appendix~\ref{app:context-review} records the expanded source review, including observation coverage, usage counters, and build-specific capabilities.
+
+\begin{table*}[t]
+\centering
+\caption{Implementation status from static inspection. ``Present'' means identified in source, not experimentally validated.}
+\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}YY@{}}
+\toprule
+Component & Present in the inspected application & Work required for this proposal \\
+\midrule
+Intent routing & Deterministic paths, local model, cloud fallback & Typed bindings; ambiguity handling; comparable routing instrumentation \\
+Graph execution & TaskGraph, dependencies, topological sequence & Typed dataflow; guards; conflict domains; durable checkpoints \\
+Workflow reuse & Successful sequence records; text-based lookup & Parameterized templates; contracts; version checks; drift invalidation \\
+Resource policy & User-selected modes; battery context & Thermal, low-power, network and deadline observations; bounded controller \\
+Verification & Tool results and model-based checks & Independent state oracles; explicit evidence levels; unknown-commit recovery \\
+Evaluation & Opt-in headless harness and timing utilities & Controlled fixtures; matched baselines; physical-device energy protocol \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Native integration should proceed in dependency order. First, define contracts and independent fixture oracles, and ensure that all compared systems receive the same verdicts. Second, add tracing around model calls, tool attempts, verification, and suspension boundaries. Third, implement typed reuse and a rule controller. Only then should a learned estimator or parallel scheduler be introduced. This order makes it possible to attribute savings to specific mechanisms.
+
+Public Apple APIs expose thermal and low-power state, and Network framework exposes path observations~\cite{appleprocess,applenetwork}. These are inputs to the proposed application-level controller, not direct controls over the system model's accelerator scheduling. MetricKit supplies aggregate diagnostic and performance information and is not a substitute for a per-decision resource oracle~\cite{applemetrickit}. SDK, OS, model availability, tool registration, and release/debug configuration must be frozen and recorded for each experiment. Newly available model features require a fresh baseline audit rather than a retrospective claim that the original prototype implemented them.
+
+\paragraph{Subsequent bounded verification.}
+Section~\ref{sec:verification} reports device-contract conformance, graph checks, and the expanded recovery study executed on 25 October. These component results do not validate the adaptive controller, model quality, or resource savings.

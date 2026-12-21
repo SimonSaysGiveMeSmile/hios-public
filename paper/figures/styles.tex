@@ -1,0 +1,15 @@
+% Shared, print-friendly styles. Text and arrow labels carry meaning without color.
+\tikzset{
+  hiosbox/.style={draw=ink!75,line width=.65pt,rounded corners=2pt,
+    fill=white,align=center,inner sep=5pt,
+    font=\sffamily\fontsize{9}{11}\selectfont,text=ink},
+  hiosreason/.style={hiosbox,fill=reasonfill},
+  hiosaction/.style={hiosbox,fill=actionfill},
+  hioscheck/.style={hiosbox,fill=pale},
+  hiospending/.style={hiosbox,fill=cautionfill},
+  hiosarrow/.style={-{Latex[length=2mm]},line width=.8pt,draw=ink},
+  hiossignal/.style={hiosarrow,dashed,draw=teal},
+  hioslabel/.style={font=\sffamily\fontsize{8}{10}\selectfont,text=quiet,align=center},
+  hiosheading/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=ink,anchor=west},
+  hiosnote/.style={font=\sffamily\fontsize{8.5}{10.5}\selectfont,text=quiet,align=left}
+}

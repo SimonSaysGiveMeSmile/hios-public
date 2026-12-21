@@ -1,0 +1,57 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "HiOS: A Device-Specific Agent Framework for Intent Graph Execution (research artifact, v0.7.1)",
+  "description": "LLM agents that act on phones and desktops, such as sending messages, booking slots or filing forms, must decide what to do when a write's acknowledgement is lost or ambiguous: trust it, retry, or check first. This research artifact accompanies a technical report that specifies HiOS, a device-specific agent framework that separates a portable intent graph from a plan bound to a device's tools, model interfaces, adapter schemas, authorized scope and verification contracts, and rechecks eligibility before inference, action and resumption. Its most informative executed result is a deterministic, offline recovery study. It enumerates 756 failure conditions (write timing, observation timing, idempotency contract, restart point) and runs each under three recovery policies at query budgets 1, 3 and 6, giving 6,804 traces. Reconciliation retries only after an authoritative absence response. It produced 0 unsafe successes and 0 duplicate effects at every budget, at the cost of pending outcomes (699, 474 and 240) and extra queries. Snapshot retry produced up to 22 duplicate-effect cases. Acknowledgement-only retry produced 360 unsafe successes and 120 duplicate-effect cases. The reconciliation result depends on a fixture guarantee that no delayed write commits after an authoritative absence. A separate check runs extracted native graph code on all 65,536 four-node directed graphs against an oracle. Across 27 author-selected device-contract scenarios, a Python reference makes 0 fixture-refused attempts, against 16 and 23 for two controls. The guards restate the fixture's admission rules, so this contrast is a rule-consistency check, not independent validation. A live-model pilot harness exists but has not been run, and the HiOS app does not implement the framework. Technical report v0.7.1, not peer reviewed. The author works at HiOS Labs Inc.",
+  "version": "0.7.1",
+  "dateCreated": "2026-11-04",
+  "codeRepository": "https://github.com/SimonSaysGiveMeSmile/hios-public",
+  "url": "https://hios.app/research/intent-graph-runtime/",
+  "programmingLanguage": [
+    "Python",
+    "Swift",
+    "TeX"
+  ],
+  "runtimePlatform": "Python 3 (standard library only; tested 3.9-3.14 on macOS)",
+  "license": "https://spdx.org/licenses/MIT",
+  "keywords": [
+    "LLM agents",
+    "mobile agents",
+    "on-device agents",
+    "tool calling",
+    "agent reliability",
+    "idempotency",
+    "duplicate side effects",
+    "retry",
+    "reconciliation",
+    "failure recovery",
+    "ambiguous acknowledgement",
+    "intent graphs",
+    "device capability contracts"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-8750-287X",
+      "givenName": "Jiahe",
+      "familyName": "Tian",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "HiOS Labs Inc."
+      }
+    }
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "HiOS: A Device-Specific Agent Framework for Intent Graph Execution",
+    "url": "https://hios.app/research/intent-graph-runtime/",
+    "datePublished": "2026-11-06",
+    "creativeWorkStatus": "Technical report v0.7.1, not peer reviewed"
+  },
+  "relatedLink": [
+    "https://hios.app/research/intent-graph-runtime/"
+  ],
+  "developmentStatus": "inactive",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-11-06"
+}

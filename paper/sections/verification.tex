@@ -1,0 +1,39 @@
+\section{Executed Component Verification}
+\label{sec:verification}
+The executed evidence comprises three separate, uncomposed implementations: a device-specific binding/admission fixture, extracted native graph definitions, and a single-action side-effect recovery fixture. These are component studies; none is a full-agent benchmark or a test of their integration.
+
+\input{sections/device-conformance}
+
+\subsection{Native graph structure}
+The Swift harness checks every four-node directed adjacency matrix on host and iOS Simulator: 65,536 cycle classifications and 8,688 readiness checks agree with a separately implemented oracle. Five malformed-input and completion probes improved from 2/5 to 5/5 after repairing duplicate-ID validation and completion tracking. Appendix~\ref{app:pilot} preserves the original failures and the initial recovery pilot.
+
+\subsection{Expanded recovery study}
+The expanded Python reference fixture crosses 14 write conditions, six observation conditions, three idempotency contracts, and three restart boundaries. This gives 756 constructed cases for each policy and query budget. Three policies at query budgets of one, three, and six produce 6,804 traces. These are nested sensitivity runs, not 6,804 independent user tasks. The executor reserves at most three dispatch attempts per case. SQLite records service effects; a file checkpoint reconstructs executor state. No language model, native application, physical phone, or actual network is involved.
+
+The controls isolate recovery decisions. \emph{Acknowledgement retry} accepts an acknowledgement and retries a lost response. \emph{Snapshot retry} verifies the complete payload against current authoritative state, but treats an empty snapshot as permission to retry. \emph{Reconciliation} additionally requires evidence that no outstanding request can still commit. A query can describe current state accurately without establishing this latter condition. The fixture exposes the condition explicitly; a real backend that cannot establish it must remain unresolved or provide another safe retry contract. These controls are reference ablations, not competitive agent baselines.
+
+An analyzer that does not import the executor checks exactly one full-payload match both at executor return and after draining outstanding requests. A success declaration failing either check is \emph{unsafe success}. Duplicates are counted even when the runtime detects them and reports failure. All assigned cases, including permanent outages, remain in the denominator. Appendix~\ref{app:expanded} gives the schedules, budget sensitivity, costs, and per-fault results.
+
+\begin{table*}[t]
+\centering
+\caption{Expanded recovery results at the primary query budget of three. Each row covers the same 756 deterministic conditions. Percentages describe this matrix, not field rates. Duplicate effects can overlap any terminal category; the other four outcome columns partition the cases.}
+\label{tab:expanded-outcomes}
+\input{tables/expanded-outcomes}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\input{figures/recovery-outcomes}
+\ifacmformat
+\Description{Stacked outcomes for 756 cases per policy at a query budget of three. Acknowledgement retry has 31.0 percent verified completion and 47.6 percent unsafe success. Snapshot retry has 22.0 percent verified completion and no unsafe success. Reconciliation has 23.0 percent verified completion and no unsafe success, with 62.7 percent pending.}
+\fi
+\caption{Measured fixture outcomes, generated from the analysis output. Colors identify outcome types; small segments may omit numeric labels. The acknowledgement row's 16.7\% segment is pending and its unlabeled final 4.8\% is failed. Withholding an unverified success claim does not complete the user's task. No confidence interval is attached to this fully enumerated artificial domain.}
+\label{fig:recovery-outcomes}
+\end{figure*}
+
+\subsection{Findings and costs}
+At three queries, reconciliation verifies 174/756 cases (23.0\%), with zero unsafe successes or duplicates, 474 pending cases (62.7\%), and 108 detected failures. Of the pending cases, 132 have a correct settled effect that the runtime cannot verify within its budget. Snapshot retry verifies 166 cases and also avoids unsafe success, but produces 18 duplicate effects (2.4\%). Checking a final state can detect damage without preventing it. Under the fixture's explicit no-future-commit settlement contract, reconciliation improves this safety outcome without establishing a large completion advantage over the stronger control.
+
+Acknowledgement retry verifies 234 cases but declares unsafe success in 360 (47.6\%); 48 of these appear correct at return and are invalidated by a later commit. It also produces 120 duplicate-effect cases. Its higher completion count is not a matched-quality efficiency result. Reconciliation uses 828 dispatches plus 2,025 queries, compared with 1,332 dispatches and no queries for acknowledgement retry. Query overhead cannot be omitted: the totals are 16.40 and 5.69 operations per verified completion, respectively, under a simple unweighted operation count.
+
+Increasing the query budget from one to three to six raises reconciliation's verified completion from 18 to 174 to 348 cases (2.4\%, 23.0\%, and 46.0\%), while total operations rise from 1,317 to 2,853 to 4,002. At six queries, 240 cases remain pending and 168 fail; observed unsafe-success and duplicate counts remain zero. These results expose a completion--observation trade-off under the stipulated service semantics. They do not measure latency, inference cost, energy, generalization, or full-agent reliability.

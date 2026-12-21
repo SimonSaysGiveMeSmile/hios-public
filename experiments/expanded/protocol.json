@@ -1,0 +1,22 @@
+{
+  "version": "0.2",
+  "date": "2026-10-25",
+  "study_type": "Exploratory deterministic sensitivity study; specified before this matrix run, not preregistered or held-out",
+  "faults": ["normal", "drop_before_once", "drop_before_twice", "drop_before_always", "drop_after_once", "drop_after_always", "ack_without_write_once", "ack_without_write_always", "wrong_amount", "wrong_destination", "wrong_currency", "reject", "delayed_commit", "ack_before_commit"],
+  "queries": ["strong", "stale_1", "stale_3", "unavailable_1", "unavailable_3", "unavailable_always"],
+  "idempotency": ["none", "durable", "expires_2"],
+  "restart": ["none", "before_dispatch", "after_dispatch"],
+  "query_budgets": [1, 3, 6],
+  "policies": ["ack_retry", "snapshot_retry", "reconcile"],
+  "dispatch_reservation_budget": 3,
+  "primary_query_budget": 3,
+  "expected_cases_per_policy_per_budget": 756,
+  "expected_traces": 6804,
+  "service_model": "One synthetic receipt action; SQLite rows; logical operation clock. Dispatches and queries advance one tick. First delayed write commits three ticks after dispatch. Settlement drains outstanding writes after executor return. Durable keys deduplicate all commits; expires_2 deduplicates strictly before two ticks since the last accepted commit. This is not a model of physical time or a specific API.",
+  "observation_contract": "An authoritative snapshot describes current rows. A separate settled flag certifies no outstanding dispatched request can later commit. Stale/unknown responses do not certify either. No external writer mutates the fixture.",
+  "restart_model": "At the first reserved dispatch, optionally reconstruct from a file checkpoint immediately before dispatch or after the service response is lost. No OS process kill, power loss, or durability guarantee is tested.",
+  "primary_outcomes": ["verified_completion", "unsafe_success", "duplicate_effects", "pending", "failed"],
+  "success_definition": "Runtime declares complete, exactly one full-payload match at return, and that predicate still holds after draining outstanding requests. Unsafe success is a declaration for which either check fails; report immediate false success and post-return violations separately.",
+  "costs": ["actual dispatches", "queries", "dispatch reservations", "dispatches plus queries per verified completion including failed/pending cases"],
+  "limits": ["no model calls or resource-saving measurements", "all policies are diagnostic reference algorithms, not competitive agent baselines", "factorial cases and nested budgets are not independent user-task samples", "uniformly weighted matrix rates are descriptive, not field failure estimates", "no confidence intervals or significance tests for this enumerated domain", "policy and oracle code were authored in the same project; algorithmic separation is not independent external validation"]
+}

@@ -1,0 +1,23 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[hiosbox,text width=3cm,minimum height=1.9cm] (observe) at (1.6,0)
+  {\textbf{Observe}\\Battery, power mode\\Thermal, network\\Deadline, task state};
+\node[hioscheck,text width=3cm,minimum height=1.9cm] (filter) at (5.7,0)
+  {\textbf{Filter}\\Permissions, contracts\\Service reachability\\Resource limits};
+\node[hiosreason,text width=3cm,minimum height=1.9cm] (rank) at (9.8,0)
+  {\textbf{Rank eligible modes}\\Reuse / local / cloud\\Continuation, checks,\\and repair costs};
+\node[hiosaction,text width=3cm,minimum height=1.9cm] (act) at (13.9,0)
+  {\textbf{Preflight}\\Recheck conditions\\Act and verify\\Persist checkpoint};
+\draw[hiosarrow] (observe)--(filter);
+\draw[hiosarrow] (filter)--(rank);
+\draw[hiosarrow] (rank)--(act);
+\node[hiospending,text width=5.5cm,minimum height=.8cm] (defer) at (5.7,-1.85)
+  {No feasible option:\\checkpoint / defer / handoff};
+\draw[hiossignal] (filter)--(defer);
+\node[hioscheck,text width=7cm,align=left,minimum height=1.55cm] at (3.65,-3.55)
+  {\textbf{Example: offline, resolved local action}\\
+   A valid local step may proceed. Remote obligations stay pending. Local inference does not restore a remote service.};
+\node[hiospending,text width=7cm,align=left,minimum height=1.55cm] at (11.85,-3.55)
+  {\textbf{Example: critical thermal state, new decision}\\
+   Suspend discretionary local inference. Cloud reasoning still needs feasibility checks; otherwise defer or hand off.};
+\end{tikzpicture}}

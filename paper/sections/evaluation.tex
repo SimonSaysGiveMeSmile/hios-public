@@ -1,0 +1,16 @@
+\section{Validation Targets and Remaining Evaluation}
+\label{sec:evaluation}
+The executed conformance study checks whether the modeled reasoning-route and send admission rules are applied at the tested boundaries. It does not answer whether language interpretation is accurate or whether specialization reduces total resource use. The framework therefore separates three validation targets.
+
+\paragraph{Contract conformance.}
+Given explicit arguments and observable conditions, test compatibility, binding, eligibility, and preservation of verified work. The current selected scenarios expose stale-plan and stale-state errors against fixture oracles. Extend this layer with larger graph compositions, independently authored scenarios, adapter faults, and races after preflight. Synthetic device profiles are useful for these checks, provided their limits and all blocked outcomes remain visible. The current reference does not calibrate cost or implement physical-device monitors.
+
+\paragraph{Semantic quality and inference expenditure.}
+Integrate the same specialization layer with real models and supported tools. Compare per-step generative control, graph execution without reuse, static qualified reuse, and device-aware execution on matched tasks, observations, model versions, retry budgets, and state oracles. Hold out workflow families, compositions, and interface versions; freeze the reusable library before final evaluation. Separate cold construction, warm reuse, cross-profile rebinding, and drift. An adapted HybridFlow-style router is useful if its assumptions can be matched to the same action contracts~\cite{hybridflow}.
+
+Count input and output tokens by model and tokenizer, including interpretation, verification, repair, failed attempts, and construction. The primary digital endpoint is a predeclared inference-expenditure measure per verified completion subject to a fixed completion and deadline criterion. A lower count caused by more deferral is not an efficiency result. Report false success, wrong effects, pending work, handoff, and first-useful-action and completion timing. Choose the success margin and final sample size from a feasibility pilot before inspecting held-out comparisons; cluster uncertainty by workflow family and session. A selected conformance matrix is not a substitute for that sampled study.
+
+\paragraph{Physical-device calibration and benefit.}
+Estimate costs separately for each declared hardware, OS, model-interface, adapter, and resource stratum. Re-evaluate calibration when those conditions change. Match the task and verification obligations across physical devices, randomize run order, and retain failed-attempt energy and controller overhead. Synthetic thermal or battery flags can check a policy branch but cannot establish energy savings. Use calibrated measurements or explicitly labeled supported proxies; do not convert token counts or logical fixture ticks into joules or milliseconds.
+
+Appendix~\ref{app:detailed-evaluation} retains the full protocol, external-benchmark options, device conditions, measurement boundaries, and all-attempt accounting. That protocol remains prospective. The immediate research claim is the specified device contract and its bounded reference behavior. Resource efficiency is the next hypothesis to validate, not a result inferred from the conformance counts.

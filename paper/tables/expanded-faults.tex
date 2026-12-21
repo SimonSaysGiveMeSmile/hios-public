@@ -1,0 +1,22 @@
+% Generated from expanded/results/strata.csv.
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+Write condition & \multicolumn{3}{c}{Reconciliation} & Snapshot & Ack. retry \\
+ & Verified & Pending & Failed & duplicates & unsafe \\
+\midrule
+Normal & 27 & 27 & 0 & 0 & 6 \\
+Drop before, once & 21 & 33 & 0 & 0 & 0 \\
+Drop before, twice & 6 & 48 & 0 & 0 & 0 \\
+Drop before, persistent & 0 & 54 & 0 & 0 & 0 \\
+Drop after, once & 27 & 27 & 0 & 0 & 18 \\
+Drop after, persistent & 27 & 27 & 0 & 0 & 0 \\
+Ack. without write, once & 21 & 33 & 0 & 0 & 36 \\
+Ack. without write, persistent & 0 & 54 & 0 & 0 & 54 \\
+Wrong amount & 0 & 27 & 27 & 0 & 54 \\
+Wrong destination & 0 & 27 & 27 & 0 & 54 \\
+Wrong currency & 0 & 27 & 27 & 0 & 54 \\
+Explicit rejection & 9 & 18 & 27 & 0 & 0 \\
+Delayed commit & 18 & 36 & 0 & 9 & 36 \\
+Ack. before commit & 18 & 36 & 0 & 9 & 48 \\
+\bottomrule
+\end{tabularx}

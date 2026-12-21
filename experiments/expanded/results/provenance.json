@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "d27ab21477eb3292805ea85820f0d1531ed2428ac973bbb4c42c9f75e19caadd",
+  "source_sha256": "aba9d682e5ce86d3812e8eda360bc04dabad25396ec23b10a0ed0f1c567bd2e5",
+  "python": "3.14.7",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "traces": 6804,
+  "model_calls": 0,
+  "environment": "Host Python reference fixture, not iOS Simulator or native app"
+}

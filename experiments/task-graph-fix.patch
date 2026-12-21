@@ -1,0 +1,51 @@
+diff --git a/HiOS/Services/HiOS/TaskGraph.swift b/HiOS/Services/HiOS/TaskGraph.swift
+index 91b2f30f..7f303d4d 100644
+--- a/HiOS/Services/HiOS/TaskGraph.swift
++++ b/HiOS/Services/HiOS/TaskGraph.swift
+@@ -69,7 +69,12 @@ struct TaskGraph: Codable {
+     /// Validate graph structure (no cycles, all dependencies exist)
+     func validate() throws {
+         // Check all dependency IDs exist
+-        let nodeIds = Set(nodes.map { $0.id })
++        var nodeIds = Set<String>()
++        for node in nodes {
++            guard nodeIds.insert(node.id).inserted else {
++                throw TaskGraphError.duplicateNode(node.id)
++            }
++        }
+         for (nodeId, deps) in dependencies {
+             guard nodeIds.contains(nodeId) else {
+                 throw TaskGraphError.invalidNode(nodeId)
+@@ -144,12 +149,15 @@ struct TaskGraph: Codable {
+ 
+ /// Task graph errors
+ enum TaskGraphError: Error, LocalizedError {
++    case duplicateNode(String)
+     case invalidNode(String)
+     case missingDependency(String)
+     case cyclicDependency
+ 
+     var errorDescription: String? {
+         switch self {
++        case .duplicateNode(let id):
++            return "Duplicate node ID: \(id)"
+         case .invalidNode(let id):
+             return "Invalid node ID: \(id)"
+         case .missingDependency(let id):
+@@ -175,7 +183,7 @@ class TaskGraphExecution: ObservableObject {
+     }
+ 
+     var isComplete: Bool {
+-        completedNodes.count == graph.nodes.count
++        graph.nodes.allSatisfy { completedNodes.contains($0.id) }
+     }
+ 
+     var hasFailed: Bool {
+@@ -194,6 +202,7 @@ class TaskGraphExecution: ObservableObject {
+     }
+ 
+     func markCompleted(_ nodeId: String) {
++        guard graph.nodes.contains(where: { $0.id == nodeId }) else { return }
+         completedNodes.insert(nodeId)
+         failedNodes.remove(nodeId)
+     }

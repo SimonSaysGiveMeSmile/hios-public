@@ -1,0 +1,38 @@
+% Portable preprint. Overleaf: select this file and pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\newif\ifacmformat
+\acmformatfalse
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[numbers,sort&compress]{natbib}
+\input{metadata}
+\input{preamble}
+\title{\PaperTitle}
+\author{\AuthorName}
+\date{}
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\PaperTitle\par}
+    \vspace{0.55em}
+    {\normalsize\textbf{\AuthorName}\enspace\textbar\enspace\AuthorAffiliation\par}
+    \vspace{0.2em}
+    {\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}\quad\textbar\quad
+      \href{https://orcid.org/\AuthorORCID}{ORCID: \AuthorORCID}\par}
+    \vspace{0.2em}
+    {\small Technical report v0.7.1, November 2026. Not peer reviewed.\par}
+  \end{center}
+  \vspace{0.15em}
+}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\input{body}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\appendix
+\input{sections/appendix}
+\end{document}

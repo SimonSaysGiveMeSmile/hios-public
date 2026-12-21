@@ -1,0 +1,9 @@
+\begin{figure*}[t]
+\centering
+\input{figures/recovery}
+\ifacmformat
+\Description{An action moves from a persisted attempt to dispatch, effect verification, and verified commit. Interruption or inconclusive verification leads to unknown commit and reconciliation. A found effect commits; an established absence permits retry only under the backend retry rule; unresolved evidence remains pending or requires a handoff.}
+\fi
+\caption{Proposed recovery states for an external side effect. Dashed transitions indicate loss or insufficiency of evidence. A retry requires both an established absence and permission under the backend's retry semantics; services without adequate reconciliation support cannot provide a general exactly-once guarantee.}
+\label{fig:recovery}
+\end{figure*}

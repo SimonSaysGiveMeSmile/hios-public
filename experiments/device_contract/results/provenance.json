@@ -1,0 +1,17 @@
+{
+  "python": "3.14.7",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "cases": 27,
+  "policies": [
+    "portable_replay",
+    "bind_once",
+    "device_contract"
+  ],
+  "traces": 81,
+  "sources": {
+    "protocol.json": "20f9748ff034e48076dcfcc6dbe6bed8e512d73efc8e17923de2f29eff957d59",
+    "scenarios.py": "855fab31ecec9561eb9ba674ac8aaae34ce1a792c25f40bbeed8d543507aa4bf",
+    "fixture.py": "dc8f353da25270d2f8821e3332a620b3ffa174001e1a703b093e9276c5df0efb",
+    "runtime.py": "c6220e964c5c38d3bb28eb157bc0085c19b762491688e43c6b5478e1062aa537"
+  }
+}

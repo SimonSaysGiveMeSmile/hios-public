@@ -1,0 +1,38 @@
+\section{Related Work and Research Position}
+\label{sec:related}
+\paragraph{Reasoning and dependency graphs.}
+ReAct interleaves reasoning with environment actions, making observations available to subsequent decisions~\cite{react}. LLMCompiler separates planning, dependency handling, and function execution~\cite{llmcompiler}. These ideas motivate graph execution but also establish that dependency-aware orchestration is prior work. Our proposed executor differs in its target decision: whether a fragment requires new inference under a phone's current constraints, including the consequences of delaying or repeating a state-changing action.
+
+\paragraph{Workflow memory and skill reuse.}
+MobileGPT organizes mobile task knowledge into reusable subtasks~\cite{mobilegpt}. Mobile-Agent-E adds evolving guidance and executable shortcuts~\cite{mobileagente}. CUA-Skill develops parameterized skills and compositions for computer use~\cite{cuaskill}, and MobiAgent includes a record-and-replay component~\cite{mobiagent}. These systems substantially overlap with the motivation to avoid rediscovering procedures. We do not claim workflow memory as novel. The proposed distinction is that reuse eligibility depends on typed bindings, interface versions, current preconditions, and explicit verification obligations, and that the reuse decision participates in resource scheduling.
+
+\paragraph{Less frequent generative control.}
+ClawMobile separates probabilistic reasoning from deterministic smartphone execution backends~\cite{clawmobile}. Jev-Mobile delegates repeated low-level decisions to a lightweight typed executor under a higher-level goal~\cite{jevmobile}. V-Droid uses generative verification to select from candidates~\cite{vdroid}. These approaches support the importance of execution structure and are direct intellectual neighbors. Their mechanisms are not automatically available through an opaque on-device model API: for example, an application that receives generated text cannot assume access to arbitrary scoring or prefill-only interfaces. We also avoid equating lower cost among successful trajectories with lower cost at matched task success.
+
+\paragraph{Adaptive inference and hardware scheduling.}
+FrugalGPT studies model cascades that trade inference cost against quality~\cite{frugalgpt}. HybridFlow is the closest overlap in graph-level resource adaptation: it constructs dependency-aware subtasks and routes them between edge and cloud under budget considerations~\cite{hybridflow}. Its evaluated reasoning workloads and edge GPU configuration differ from state-changing application workflows on an iPhone. HeRo studies orchestration of agentic retrieval pipelines on heterogeneous mobile hardware~\cite{hero}. Its hardware-mapping focus differs from the public-interface constraints of an application using a system-managed model. Carbon-aware function-call routing adds another resource objective to edge--cloud selection~\cite{carbonrouting}. Taken together, these works rule out a broad novelty claim for adaptive routing. The device-specific framework makes compatibility and current eligibility explicit at each of these choices: \emph{whether to reason, where to reason, and when an observable action is safe to execute or resume}. The reference contribution is the specified binding/admission boundary and its selected conformance probes; no measured routing advantage is asserted.
+
+\paragraph{Evaluation environments and platform capabilities.}
+AndroidWorld supplies parameterized tasks with state-based evaluation~\cite{androidworld}. iOSWorld extends phone-agent evaluation to native iOS simulator applications~\cite{iosworld}. Both inform our use of independently checked final states. Neither substitutes for energy measurements on physical deployment devices, and benchmark control interfaces must not be assumed to be privileges available to a shipped iOS application. Apple's Foundation Models framework supplies model integration and tool-calling support~\cite{applefm,appletools}; its evolving capabilities, including dynamic profiles, must be treated as a baseline dependency rather than an original contribution~\cite{appleprofiles}.
+
+\paragraph{Side-effect recovery.}
+RIFL implements exactly-once RPC semantics using durable completion records and associated server mechanisms~\cite{lee2015rifl}. Our weaker application-level reconciliation depends on each service's identity, query, and retry contracts; it supplies no generic exactly-once guarantee or new distributed-transaction primitive.
+
+Table~\ref{tab:position} summarizes the comparison as a difference in research focus, not a claim that every neighboring system lacks every proposed feature. The targeted primary-source review was updated through 25 October 2026; it is not an exhaustive systematic review.
+
+\begin{table*}[t]
+\centering
+\caption{Closest research directions and the additional question posed here. Entries describe published focus; they are not experimentally established advantages of \sys{}.}
+\label{tab:position}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}YY@{}}
+\toprule
+Direction & Established focus & Question for this proposal \\
+\midrule
+LLMCompiler~\cite{llmcompiler} & Dependencies and function-call orchestration & When can a phone execute a resolved fragment without new inference? \\
+MobileGPT, Mobile-Agent-E, CUA-Skill, MobiAgent~\cite{mobilegpt,mobileagente,cuaskill,mobiagent} & Reusable mobile/computer procedures & Does versioned, contract-checked reuse pay for its own validation and repair? \\
+ClawMobile, Jev-Mobile, V-Droid~\cite{clawmobile,jevmobile,vdroid} & Alternative reasoning/execution or verification structures & Do savings persist with supported iOS interfaces and independent success checks? \\
+HybridFlow~\cite{hybridflow} & Adaptive edge--cloud routing over dependency graphs & Can reuse, side effects, thermal pressure, and intermittent action services be handled jointly? \\
+HeRo~\cite{hero} & Mobile hardware orchestration for agentic RAG & What adaptation remains useful when model hardware scheduling is opaque? \\
+\bottomrule
+\end{tabularx}
+\end{table*}

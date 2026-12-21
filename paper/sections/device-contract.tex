@@ -1,0 +1,34 @@
+\subsection{Device-specific execution contract}
+\label{sec:device-contract}
+The framework specification separates a portable intention from the program that one device is permitted and able to execute. The contract below is the design target; the narrower executed reference is delimited at the end of this subsection. Define a device execution profile
+\begin{equation}
+\mathcal{D}=(\kappa,K,A,V,\rho),
+\end{equation}
+where $\kappa$ identifies relevant hardware-class and software-interface versions; $K$ describes model and tool capabilities; $A$ maps actions to supported API or UI adapters; $V$ specifies available verification and retry evidence; and $\rho$ identifies optional device-specific cost calibration. A profile describes an execution environment, not a person's identity or a permission grant. Two phones with the same chip can have different profiles because their software, integrations, or account scopes differ. Device specificity therefore includes supported behavior as well as physical resources.
+
+The profile changes less often than the live state $s_t=(z_t,r_t,p_t,f_t)$, which adds current permissions $p_t$ and foreground/background eligibility $f_t$ to the application and resource observations. Static support and current permission are distinct: a registered messaging adapter does not establish an authorized destination or a live session. Similarly, an installed model does not make every inference mode or action feasible at the current deadline and resource limit.
+
+Specialization binds a portable graph to the current profile:
+\begin{equation}
+(G_{\mathcal D},\sigma)=\operatorname{Specialize}(G,x,\mathcal D),
+\end{equation}
+where $x$ contains explicit task arguments and $\sigma$ records the relevant profile fingerprint, adapter schemas, and authorized scope. Specialization chooses concrete adapters, encodes arguments, and attaches their preflight and postcondition checks. It does not re-interpret the user's recipient or relax the required goal. An unsupported action yields infeasibility or handoff; a missing semantic argument yields clarification.
+
+\paragraph{Reuse eligibility is device-bound.}
+A template preserves a portable procedure and parameter schema. Its previously bound execution plan is reusable only when its compatibility stamp and current preconditions still hold. New arguments are rebound even on the same device; account-specific identifiers and old recipients are never reusable parameters by default. A schema, adapter, model-interface, or authorized-scope change invalidates the affected binding. Rebinding need not invoke a model when the new adapter and its parameter transformation are already registered. Unknown mappings return to a reasoning or clarification boundary.
+
+\paragraph{Revalidate at dispatch and resume.}
+Immediately before inference or a state-changing action, the specified executor checks the relevant profile stamp and live eligibility. On resumption it retains verified outputs whose contracts still hold, rebinds affected future nodes, and reconciles uncertain earlier side effects before considering another write. This gives a target admission invariant:
+\begin{equation}
+\begin{aligned}
+\operatorname{Dispatch}(v,t)\Rightarrow{}&
+\operatorname{Compatible}(v,\mathcal D_t)\\
+&{}\land\operatorname{Authorized}(v,p_t)\\
+&{}\land\operatorname{Eligible}(v,s_t).
+\end{aligned}
+\label{eq:device-admission}
+\end{equation}
+The invariant concerns the last observed state. A service or permission can change after preflight; platform enforcement, tool errors, postcondition verification, and unknown-commit recovery remain necessary. No atomic snapshot across a phone and remote services is assumed.
+
+\paragraph{A minimal executable policy.}
+The reference specializer in Section~\ref{sec:device-conformance} implements versioned receipt binding, reasoning-route guards, and a send guard for synthetic API and foreground-web adapters. Its routing rule prefers eligible local reasoning, otherwise eligible cloud reasoning, otherwise deferral. Both routes first require an unexpired deadline. Local eligibility checks configured thermal, memory, local-budget, and profile-specific low-power limits; cloud eligibility checks connectivity, model-service reachability, and data-egress permission. The reference does not gate its archive call at the runtime boundary: that call is checked only by the fixture. It therefore does not implement the target invariant for every action. Its stamp compares the entire profile for one downstream send node, rather than testing selective invalidation over a general graph. The simulated checkpoint retains a JSON-serialized binding while fixture state stays in memory; durable pending records and continuation from pending are not implemented. A calibrated selector using $\rho$ is a later extension. Model-interface availability is assumed; reasoning markers do not invoke a model.

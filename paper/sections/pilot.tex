@@ -1,0 +1,54 @@
+\section{Exploratory Verification Pilot}
+\label{app:pilot}
+This pilot was executed on 25 October 2026. It tests graph structure and a small recovery reference implementation. It is neither a preregistered study nor an end-to-end agent benchmark. Source snapshots, hashes, the complete graph matrix, 72 recovery traces, and an independent outcome-analysis script are included in the ancillary archive \texttt{hios-verification-v0.7.zip}.
+
+\subsection{Native graph checks}
+The harness concatenates the application's \texttt{Tool.swift}, \texttt{TaskNode.swift}, and \texttt{TaskGraph.swift} verbatim, adds the required Combine import, and compiles a standalone executable. It does not replace the application's graph algorithm. We used Xcode 27.1 (27A9275), macOS 27.0 (26A5353q), and an iPhone 17 Pro simulator running iOS 26.2 (23C54). The simulator runs the compiled graph code, not the full HiOS application or an on-device language model.
+
+The finite input domain contains every $4\times4$ binary adjacency matrix: 65,536 directed graphs on four labeled nodes, including self edges. An independently written iterative elimination oracle classifies 543 as acyclic and 64,993 as cyclic. The application's DFS-based classifier agreed on all cases. Every accepted order contained each node exactly once and placed each prerequisite before its dependent. For the 543 acyclic graphs, all 16 completed-node subsets were checked, giving 8,688 readiness cases with no disagreement. Host and simulator produced identical matrix files before and after the patch. This bounded check does not prove correctness for larger graphs, malformed inputs outside the probes, concurrency, or downstream actions.
+
+\begin{table*}[t]
+\centering
+\caption{Five targeted graph-contract probes, run on both host and simulator. These are regression checks, not estimates of a field failure rate.}
+\label{tab:graph-pilot}
+\begin{tabularx}{\textwidth}{@{}Ycc@{}}
+\toprule
+Required behavior & Before & After \\
+\midrule
+Reject a missing dependency & Pass & Pass \\
+Reject an unknown dependency owner & Pass & Pass \\
+Reject duplicate node IDs & Fail & Pass \\
+Unknown completion IDs cannot finish a graph & Fail & Pass \\
+Required IDs finish a graph despite unrelated completion input & Fail & Pass \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The original validator did not reject duplicate IDs. The execution-state container also compared set size with node count, allowing unrelated IDs to cause either false completion or failure to recognize completion. The patch rejects duplicate IDs, computes completion from required IDs, and ignores unknown IDs passed to \texttt{markCompleted}. Table~\ref{tab:graph-pilot} retains the initial failures rather than reporting only the repaired result. This patch does not replace the separate model-based verification path discussed in the source audit.
+
+\subsection{Recovery fixture and controls}
+A separate Python implementation executes a single, fully specified synthetic receipt-write action. A SQLite service fixture stores the actual effects; a file-backed JSON checkpoint is reread after each dispatch to model lost executor state. This is object reconstruction, not an operating-system crash or a test of power-loss durability. The code is not integrated into the iOS application and uses no language model.
+
+The fixed Cartesian matrix combines six first-dispatch conditions (normal operation, timeout before commit, timeout after commit, an incorrect payload with acknowledgement, acknowledgement without a write, and explicit rejection), three query modes (authoritative, one stale empty response followed by authoritative responses, and unavailable), and server idempotency enabled or disabled. This yields 36 cases per policy. Later dispatches operate normally. Both policies have a maximum of two dispatches and three queries. The fixture guarantees no delayed write can commit after an authoritative absence result; real services without this guarantee cannot use that retry rule.
+
+The \emph{acknowledgement-only retry} control accepts acknowledgement as success and retries a timeout. It is an intentionally limited diagnostic ablation, not a competitive ReAct, graph-reuse, or adaptive-routing baseline. The \emph{reconciliation} policy checks the complete effect payload, treats stale absence as inconclusive, retries only after authoritative absence, and remains pending when evidence is unavailable. An independent analyzer reads the fixture rows and requires exactly one matching effect. A runtime success declaration is counted as false success if that state predicate fails. Every matrix case remains in the denominator.
+
+\begin{table*}[t]
+\centering
+\caption{Recovery fixture outcomes. Counts cover 36 deterministic cases per policy. These frequencies describe the constructed matrix, not a real-user workload distribution. Duplicate effects are a subset of false success here.}
+\label{tab:recovery-pilot}
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+Policy & Verified & False & Duplicate & Pending & Failed \\
+ & complete & success & effects & & \\
+\midrule
+Acknowledgement-only retry & 15 & 15 & 3 & 0 & 6 \\
+Reconciliation & 16 & 0 & 0 & 10 & 10 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The reconciliation policy made 44 dispatches and 68 queries across its 36 cases; the control made 48 dispatches and no queries. Its zero observed false-success and duplicate counts therefore do not establish lower total cost. Of its ten pending cases, four already contained a correct effect that the executor could not verify. Its ten failed cases ended in explicit rejection or detected payload mismatch. Eight contract tests passed, including a deliberately corrupted recipient checked by the independent analyzer.
+
+\subsection{Interpretation and remaining study}
+These observations support two narrow statements: the inspected graph methods satisfy the enumerated structural checks after the reported repairs, and the reference reconciliation policy preserves the tested effect predicate under the declared fixture semantics. They do not measure language understanding, graph synthesis, reuse generalization, adaptive routing, token savings, real network latency, physical energy, or thermal behavior. No confidence interval is assigned to a fully enumerated artificial matrix. A subsequent study needs held-out workflow families, real model calls, matched competitive baselines, all-attempt accounting, and external benchmark tasks. Physical-phone measurements remain necessary for the energy and thermal claims in the main protocol.

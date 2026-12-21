@@ -1,0 +1,66 @@
+\section{Detailed Full-System Evaluation Protocol}
+\label{app:detailed-evaluation}
+Figure~\ref{fig:evaluation-map} summarizes the proposed digital study. As a methodological comparison, LlamaRL separates execution diagrams and system design from matched efficiency comparisons, quality checks, and component ablations~\cite{wu2025llamarl}. Its distributed RL-training setting differs from mobile action execution; we adopt this separation of mechanisms and evidence, not its training algorithm or reported speedups.
+
+\ifacmformat\else
+\input{figures/evaluation-figure}
+\fi
+
+\subsection{Questions and hypotheses}
+The evaluation must answer four questions. RQ1 asks whether typed graph execution and qualified reuse reduce inference and end-to-end cost at comparable task success. RQ2 asks whether adaptation improves outcomes under network changes, low battery, and thermal pressure beyond a static local-first policy. RQ3 asks whether verification and recovery prevent false success and duplicate side effects. RQ4 asks how much workload repetition is needed before construction, lookup, and validation amortize.
+
+The first, digital study will use all-attempt inference expenditure per verified completion as its primary resource endpoint, with model-specific token counts and charges kept separate, subject to a preregistered success non-inferiority criterion and deadline-completion threshold. The exact endpoint, margin, and analysis must be frozen before the held-out comparison. A subsequent physical-device study tests energy per verified completion under the same quality constraints. Token savings alone cannot establish energy savings. If energy cannot be calibrated, retain supported measurement units rather than treating a relative power score as joules. Neither stage has yet been executed.
+
+\subsection{Task population and splits}
+Begin with a feasibility pilot of roughly 20--30 workflow templates. This is a scoping step, not a statistically sufficient final benchmark. Tasks should include local record operations, extraction into local storage, application-service interactions, supported web flows, mixed local/remote dependencies, and recovery after interruption. Each instance has seeded initial state, an explicit goal, a permitted action set, an independent final-state oracle, and a teardown procedure. Synthetic accounts and fixture data allow state-changing operations to be evaluated without involving real recipients.
+
+Partition workflows into disjoint families for template construction, policy calibration, and final evaluation. Hold out paraphrases and arguments, but also hold out compositions and interface versions; paraphrase-only separation is inadequate for testing generalization. Fix the skill library before a conventional test run. A separate continual-learning experiment may permit growth, but its order, reset policy, and construction costs must be reported. Cold and warm caches are separate conditions, not pooled without explanation.
+
+Use AndroidWorld and iOSWorld as methodological references and possible supplementary environments~\cite{androidworld,iosworld}. Report any ported or restricted subset explicitly. A simulator experiment can test task logic; it cannot establish physical-phone power savings or ordinary application access to privileged benchmark controls. The primary deployment study uses only interfaces the evaluated iOS build can actually invoke.
+
+\subsection{Matched baselines and ablations}
+All main comparisons use the same permitted tool registry, action schemas, oracle, model versions, context access, deadlines, and retry budgets. The following baselines separate mechanisms:
+\begin{enumerate}
+\item \textbf{Per-step generative control.} A ReAct-style or native structured-tool loop, with fixed-local and fixed-cloud variants where feasible.
+\item \textbf{Static local-first routing.} The current architecture's routing principle, evaluated with the common oracle and instrumentation. Unmodified prototype behavior is reported separately if retained.
+\item \textbf{Graph execution without reuse.} Compile each request and execute a validated graph using fixed routing.
+\item \textbf{Static validated reuse.} Use the same templates and contracts as the proposed system but disable resource adaptation.
+\item \textbf{Rule-based adaptation.} Enable resource rules and bounded cost tables over the same actions and templates.
+\item \textbf{Learned adaptation, if implemented.} Replace the rule selector with a calibrated estimator while keeping the remaining system unchanged.
+\end{enumerate}
+An adapted HybridFlow-style router is a valuable additional control if its decision assumptions can be matched to the mobile action setting~\cite{hybridflow}. It must be labeled as an adaptation, not a reproduction of published results. Ablations remove reuse, resource signals, continuation-cost estimates, and adaptive inference placement one at a time. Verification remains active in deployed comparisons; an offline replay analysis can estimate its overhead without authorizing unchecked side effects.
+
+\paragraph{Digital-first evaluation.}
+Before physical-device measurements, we propose an entirely digital stage that isolates contract-checked reuse and adaptive inference. Resettable service fixtures will test held-out workflow compositions, interface drift, and interrupted writes against independent state oracles. External browser evaluation will use WebArena-Verified through BrowserGym, with WorkArena++ providing a compositional extension when instance access is available~\cite{hattami2025webarena,chezelles2025browsergym,workarena2024,boisvert2024workarenapp}. Optional tool-coordination experiments will use an explicitly pinned $\tau^2$-bench release~\cite{barres2025tau2}; current and legacy benchmark frames will not be pooled. We will compare per-step generation, graph execution without reuse, fixed validated reuse, and adaptive variants under matched observations and budgets, reporting verified success, all-attempt token cost per completion, latency, and duplicate side effects. iOSWorld and AndroidWorld may provide simulator transfer checks, but synthetic resource signals and simulator timings cannot establish iPhone battery or thermal benefits. These full-system comparisons remain pending. The narrower verification pilot in Appendix~\ref{app:pilot} is a separate preliminary result; physical energy measurements constitute a subsequent validation stage.
+
+\subsection{Devices and controlled conditions}
+Use at least two supported physical iPhone generations if available, with exact device model, OS build, model version or exposed identifier, app revision, and battery health recorded. This is a planned target; no device inventory is asserted in this manuscript. Fix brightness, display state, audio state, background load, account fixtures, and starting battery range. Record whether low-power mode is enabled independently of battery percentage. Separate cold model loading from warm steady-state operation.
+
+Network conditions include stable connectivity, controlled latency and bandwidth limits, disconnection before a task, and interruption after a remote side effect may have committed. Record actual observed path and service behavior rather than assuming the configured emulator profile was achieved. Resource tests include nominal operation and sustained workloads that reach documented thermal categories. Ambient conditions, cool-down criteria, and ordering are recorded. Battery depletion and thermal history make simple sequential baseline runs confounded; randomized paired blocks and repeated sessions reduce this bias.
+
+Token throughput under sustained load can differ from short-run behavior, reinforcing the need for long enough measurement windows~\cite{sustainededge}. The proposed study does not infer a universal device ranking from one model or one prompt. A separate controller-only microbenchmark measures monitoring, lookup, schema validation, and policy-decision overhead.
+
+\subsection{Energy and timing instrumentation}
+Record monotonic timestamps for request receipt, first useful action, each model call, each tool attempt, each verification, and terminal outcome. Human waiting is retained as a separate component; it is neither silently charged as model compute nor omitted from user-facing elapsed time. Include decoding, retrieval, OCR where used, screen activity, transport, verification, and retries within the declared device measurement boundary.
+
+Apple's Power Profiler supports app power investigation, but its measurements need careful interpretation: charging can invalidate the reported battery-discharge measure, device-relative impact scores are not cross-device energy units, and profiling connections can perturb activity~\cite{applepower}. Use controlled unplugged runs and matched idle windows where appropriate. Report the tool, sampling interval, measured units, uncertainty, and whether results are device-total or attributed to the app. A calibrated external setup can support joule estimates if its charging and device-state effects are characterized; otherwise retain the supported proxy units. Battery percentage alone is too coarse for a short individual task. MetricKit is supplementary aggregate evidence, not the primary per-task measurement~\cite{applemetrickit}.
+
+\subsection{Outcomes and statistical analysis}
+The primary correctness outcome is satisfaction of all required terminal predicates within the declared horizon. Also report incorrect writes, duplicate side effects, false-success declarations, partial completion, pending work, and handoffs. Feasible and infeasible task strata use a predeclared classification; a difficult task cannot be relabeled infeasible after a failure. For interrupted tasks, report both success before the original deadline and eventual success after a separately bounded recovery window.
+
+Let $N$ be the number of assigned attempts, $S_i$ indicate verified success, and $E_i$ the measured energy for attempt $i$. Report both
+\begin{equation}
+\overline{E}_{\mathrm{attempt}}=\frac{\sum_{i=1}^{N}E_i}{N},
+\qquad
+E_{\mathrm{completion}}=\frac{\sum_{i=1}^{N}E_i}{\sum_{i=1}^{N}S_i}.
+\end{equation}
+The latter includes resources spent on failed attempts; it is undefined if no task succeeds. Apply analogous all-attempt accounting to tokens and charges. Report p50 and p95 time to first useful action, completion-time distributions, and deadline-success curves. Successful-only latency may be included as a diagnostic but must not replace the complete outcome distribution.
+
+Estimate paired differences using matched task instances and randomized run blocks. Cluster uncertainty by workflow family and device/session where applicable, so that repeated paraphrases or runs are not treated as independent tasks. Report confidence intervals, per-device results, and heterogeneity across network and thermal strata. Choose the success non-inferiority margin, the primary resource endpoint, multiplicity handling, and the final sample size after a pilot variance estimate but before inspecting final comparisons. A failure to reject a difference is not evidence of equivalence. A pooled average must not hide failures in the offline or sustained-load conditions the system is meant to handle.
+
+\subsection{Interpreting future results}
+No experiments measuring the complete controller's resource benefits have been run for this manuscript. The device-contract conformance study tests a narrower eligibility and rebinding layer. The current evidence consists of the source audit, targeted related-work analysis, and the component studies in Section~\ref{sec:verification}; none supplies a measurement of the proposed controller's resource benefit.
+
+
+
+A favorable outcome would show a resource reduction with the preregistered completion criterion satisfied, including the cost of failed attempts and controller overhead. A narrower outcome---for example, savings only for repeated workflows on stable networks---would support a narrower claim. If the rule policy matches a learned policy, the simpler controller is preferable. If verification erases token savings or resource adaptation degrades completion under drift, that negative result should determine the paper's conclusion rather than be excluded from the workload.

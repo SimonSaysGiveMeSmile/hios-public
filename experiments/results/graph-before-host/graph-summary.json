@@ -1,0 +1,43 @@
+{
+  "acyclic" : 543,
+  "cycle_classification_mismatches" : 0,
+  "cyclic" : 64993,
+  "graphs" : 65536,
+  "invalid_orders" : 0,
+  "os" : "Version 27.0 (Build 26A5353q)",
+  "probes" : [
+    {
+      "actual" : false,
+      "expected" : false,
+      "name" : "reject_missing_dependency",
+      "passed" : true
+    },
+    {
+      "actual" : false,
+      "expected" : false,
+      "name" : "reject_unknown_dependency_owner",
+      "passed" : true
+    },
+    {
+      "actual" : true,
+      "expected" : false,
+      "name" : "reject_duplicate_node_ids",
+      "passed" : false
+    },
+    {
+      "actual" : true,
+      "expected" : false,
+      "name" : "unknown_completions_do_not_finish_graph",
+      "passed" : false
+    },
+    {
+      "actual" : false,
+      "expected" : true,
+      "name" : "all_required_completions_finish_graph",
+      "passed" : false
+    }
+  ],
+  "readiness_cases" : 8688,
+  "readiness_mismatches" : 0,
+  "scope" : "Bounded structural checks, not a proof for arbitrary graphs or an end-to-end agent benchmark"
+}

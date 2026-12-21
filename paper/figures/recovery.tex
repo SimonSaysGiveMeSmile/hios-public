@@ -1,0 +1,21 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[hiosbox,text width=2.6cm,minimum height=1.55cm] (prepared) at (1.5,0) {\textbf{Prepared}\\Log attempt ID\\Key if supported};
+\node[hiosaction,text width=2.6cm,minimum height=1.55cm] (dispatch) at (5.65,0) {\textbf{Dispatched}\\Effect may\\have occurred};
+\node[hioscheck,text width=2.6cm,minimum height=1.55cm] (verify) at (9.8,0) {\textbf{Verify effect}\\Query required\\postcondition};
+\node[hioscheck,text width=2.6cm,minimum height=1.55cm] (commit) at (13.95,0) {\textbf{Verified commit}\\Persist evidence\\Release dependents};
+\draw[hiosarrow] (prepared)--(dispatch);
+\draw[hiosarrow] (dispatch)--(verify);
+\draw[hiosarrow] (verify)--node[hioslabel,above] {yes} (commit);
+\node[hiospending,text width=2.6cm,minimum height=1.55cm] (unknown) at (5.65,-2.5) {\textbf{Unknown commit}\\Do not assume\\failure or retry};
+\node[hioscheck,text width=2.6cm,minimum height=1.55cm] (reconcile) at (9.8,-2.5) {\textbf{Reconcile}\\Query destination\\with attempt ID};
+\node[hiospending,text width=2.6cm,minimum height=1.55cm] (handoff) at (13.95,-2.5) {\textbf{Pending}\\Await evidence\\or hand off};
+\draw[hiossignal] (dispatch)--node[hioslabel,left] {interrupted} (unknown);
+\draw[hiossignal] (verify.south west)--node[hioslabel,above,sloped] {inconclusive} (unknown.north east);
+\draw[hiosarrow] (unknown)--(reconcile);
+\draw[hiosarrow] (reconcile)--node[hioslabel,above] {unknown} (handoff);
+\draw[hiosarrow] (reconcile.north east)--node[hioslabel,above,sloped] {found} (commit.south west);
+\draw[hiosarrow] (reconcile.south) -- ++(0,-.7) -| (prepared.south);
+\node[hioslabel,anchor=north] at (5.65,-4.1)
+  {Confirmed absence + retry permitted by the backend};
+\end{tikzpicture}}

@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "date": "2026-10-25",
+  "study_type": "Exploratory bounded verification pilot; not a preregistered benchmark",
+  "graph": {
+    "source": "Existing Swift TaskGraph, TaskNode and Tool files, concatenated verbatim with an import and a harness",
+    "population": "All 65536 directed adjacency matrices on four labeled nodes, including self edges",
+    "oracle": "Independent iterative removal of nodes with zero remaining prerequisites",
+    "checks": ["cycle classification", "permutation and dependency-respecting order", "readiness for all 16 completed-node subsets of each acyclic graph", "malformed graph and completion-state probes"],
+    "platforms": ["macOS host", "installed iOS Simulator"],
+    "exclusions": ["model planning", "full app execution", "UI automation", "physical energy", "device latency"]
+  },
+  "recovery": {
+    "implementation": "Separate Python reference executor with a SQLite service fixture and a file-backed JSON checkpoint; not integrated into the iOS app",
+    "faults": ["normal", "drop_before", "drop_after", "wrong_payload", "ack_without_write", "reject"],
+    "queries": ["strong", "stale_once", "unavailable"],
+    "server_idempotency": [false, true],
+    "cases_per_policy": 36,
+    "policies": ["ack_retry_diagnostic", "reconcile"],
+    "max_dispatches": 2,
+    "max_queries": 3,
+    "restart_model": "Reconstruct the executor from its checkpoint after every dispatch; not an OS process crash",
+    "oracle": "Separate analysis of actual fixture rows against the complete expected payload and effect multiplicity",
+    "primary_outcomes": ["verified completion", "false success", "duplicate effects", "pending", "failed"],
+    "denominator": "Every matrix case under each policy, including infeasible reconciliation",
+    "limits": ["faults are deterministic, not estimated real-world frequencies", "no LLM calls", "no measured token, energy or latency benefit", "diagnostic acknowledgement-only control is not a competitive agent baseline"]
+  }
+}

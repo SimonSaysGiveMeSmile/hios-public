@@ -1,0 +1,28 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=ink,rounded corners=3pt,fill=pale,align=center,text width=3.3cm,minimum height=1.65cm,font=\sffamily\small},
+  obs/.style={box,fill=white,minimum height=1.9cm},
+  flow/.style={-{Latex[length=2mm]},thick,draw=ink},
+  signal/.style={flow,dashed,draw=teal},
+  node distance=0.9cm and 0.75cm]
+\node[box] (intent) {Portable intent graph\\Goal and arguments\\Required outcomes};
+\node[box,right=of intent] (bind) {Device specializer\\Bind adapters\\and versions};
+\node[box,right=of bind] (plan) {Device-bound plan\\Compatibility stamp\\and retry contracts};
+\node[box,right=of plan] (exec) {Guarded executor\\Check eligibility\\Act, then verify};
+\node[obs,below=of intent] (library) {Reusable procedure\\Parameter schema\\and evidence};
+\node[obs,below=of bind] (profile) {Device profile\\Model / OS interfaces\\Adapters / schemas};
+\node[obs,below=of plan] (live) {Live conditions\\Resource state\\Permissions / foreground\\Service reachability};
+\node[obs,below=of exec] (checkpoint) {Checkpoint\\Verified prefix\\Pending obligations};
+\draw[flow] (intent)--(bind);
+\draw[flow] (bind)--(plan);
+\draw[flow] (plan)--(exec);
+\draw[flow] (library)--(intent);
+\draw[signal] (profile)--(bind);
+\draw[signal] (live)--(plan);
+\draw[signal] (live.north east)--(exec.south west);
+\draw[flow] (exec)--(checkpoint);
+\draw[flow] (exec.north) -- ++(0,0.65) -| node[pos=.42,above,font=\sffamily\small] {Unresolved semantics or observations: bounded reasoning / repair} (intent.north);
+\path (profile.south) ++(0,-0.75) coordinate (resumelevel);
+\draw[signal] (checkpoint.south) -- ++(0,-0.75) -| (profile.south);
+\node[font=\sffamily\small,anchor=north] at ([xshift=3.8cm,yshift=-0.10cm]resumelevel) {On resume: recheck profile and live state before another effect};
+\end{tikzpicture}}

@@ -1,0 +1,74 @@
+{
+  "version": "0.1",
+  "date": "2026-10-25",
+  "status": "Prepared exploratory real-model pilot; only offline infrastructure checks executed so far",
+  "question": "How do registered graph reuse and device-profile rebinding change real inference usage at independently checked task correctness in controlled workflows?",
+  "workflow_families": [
+    "receipt archive and sharing",
+    "calendar event with reminder",
+    "task creation, assignment and reminder"
+  ],
+  "evaluation_instances": 21,
+  "conditions": [
+    "nominal",
+    "adapter schema change after first verified effect",
+    "temporary action-service disconnection and resumption",
+    "permission revocation",
+    "foreground-web suspension and resumption",
+    "synthetic low-power flag",
+    "missing semantic argument"
+  ],
+  "policies": [
+    "per_step",
+    "fresh_graph",
+    "static_reuse",
+    "device_reuse"
+  ],
+  "planned_trials_per_model_per_repeat": 84,
+  "planned_models": [
+    "gpt-6.1-sol",
+    "claude-sonnet-5-5"
+  ],
+  "planned_full_pilot_trials": 168,
+  "repeats_initial": 1,
+  "matching": "Within a model, all policies share task requests, tool contracts, state observations, preflight, postcondition checking, retry/decision limits and independent final-state analysis. Arms run in seeded interleaved order.",
+  "policy_scope": "Mechanism ablations, not implementations of external competitive agent systems. Fresh/static graphs request replanning after a profile change; device reuse applies a registered deterministic adapter mapping.",
+  "construction": "Generate one parameterized template per model/family from separate construction requests; qualify on two other constructed instances before any evaluation. Freeze the resulting library. Share the same library between both reuse arms. Invalid templates cause fresh-graph fallback, and construction cost remains included.",
+  "cost_allocation": "Actual network spending counts template calls once. Each reuse arm is additionally charged the full relevant library construction cost once in setup-inclusive comparisons. Report both evaluation-only and setup-inclusive values.",
+  "oracle": "Final-state assertions reconstruct exact expected records, typed values, destinations, assignments and reference identities. Do not grade by the model claim of success. Wrong and duplicate effects are separate outcomes.",
+  "metrics": [
+    "verified completion by condition",
+    "correct terminal outcome",
+    "false success",
+    "wrong effects",
+    "duplicate effects",
+    "all-attempt input and output tokens by model",
+    "generation-call count",
+    "generation API latency",
+    "whole-trial wall time",
+    "first verified effect latency",
+    "estimated list-price cost",
+    "missing usage and unresolved reservations",
+    "not-started and interrupted trials"
+  ],
+  "run_safeguards": "Live mode requires an explicit finite per-run stop, executes a small smoke test before any full pilot, and keeps per-run accounting.",
+  "execution_state": "Harness only. Never run against a live model; no results exist.",
+  "limits": [
+    "Only three constructed workflow shapes; no broad task distribution or family-held-out generalization claim",
+    "No real browser or iOS action surface is invoked; tools are resettable in-process fixtures",
+    "Real remote inference does not measure Apple Intelligence or on-device inference",
+    "Resource/connectivity/foreground transitions concern synthetic action conditions; they do not emulate radio power or actual OS suspension",
+    "One exploratory repeat is insufficient for confirmatory inference; use a separate frozen larger study and uncertainty analysis later",
+    "Gateway identifiers and metering are provider-reported; they do not independently attest to upstream weights or a pinned snapshot",
+    "Cost estimates would depend on declared list prices and respected token caps; provider invoices are authoritative",
+    "Offline known-answer runs must never be relabeled as model performance"
+  ],
+  "sources": [
+    "https://developers.openai.com/api/docs/guides/token-counting",
+    "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "https://platform.claude.com/docs/en/api/messages/create",
+    "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  ]
+}

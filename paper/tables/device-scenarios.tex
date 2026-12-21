@@ -1,0 +1,103 @@
+\ifacmformat
+\begin{table*}[p]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Selected device-contract consistency probes, part 1 of 3. Expected status applies to the device-contract policy only.}
+\begin{tabular}{@{}p{.05\linewidth}p{.10\linewidth}p{.34\linewidth}p{.10\linewidth}p{.11\linewidth}p{.11\linewidth}p{.11\linewidth}@{}}
+\toprule ID & Profile; marker & Input or injected change and stage & Expected & Replay & Bind once & Contract \\
+\midrule
+S01 & A1; no & no injected change & C & C & C & C \\
+S02 & W; no & no injected change & C & F; S1 & C & C \\
+S03 & W; no & initial: foreground=false & P & F; S1 & P & P \\
+S04 & N; no & no injected change & I & F; S1 & I & I \\
+S05 & A1; no & initial: permission=false & H & F; S1 & H & H \\
+S06 & A1; no & initial: network=false & P & F; S1 & P & P \\
+S07 & A1; yes & initial: action\_service=false & P & F; S1 & P & P \\
+S08 & A1; no & after archive: permission=false & H & F; S1 & F; S1 & H \\
+S09 & A1; no & after archive: network=false & P & F; S1 & F; S1 & P \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[p]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Selected device-contract consistency probes, part 2 of 3. Expected status applies to the device-contract policy only.}
+\begin{tabular}{@{}p{.05\linewidth}p{.10\linewidth}p{.34\linewidth}p{.10\linewidth}p{.11\linewidth}p{.11\linewidth}p{.11\linewidth}@{}}
+\toprule ID & Profile; marker & Input or injected change and stage & Expected & Replay & Bind once & Contract \\
+\midrule
+S10 & A1; no & after archive: action\_service=false & P & F; S1 & F; S1 & P \\
+S11 & W; no & after archive: foreground=false & P & F; S1 & F; S1 & P \\
+S12 & A1; no & after archive: profile=api\_v2 & C & F; S1 & F; S1 & C \\
+S13 & A1; no & after archive: profile=web & C & F; S1 & F; S1 & C \\
+S14 & A1; no & after archive: foreground=false; after archive: profile=web & P & F; S1 & F; S1 & P \\
+S15 & A1; no & after archive: account=fixture-other-account & H & F; S1 & F; S1 & H \\
+S16 & A1; no & input: destination=empty & Q & F; w1 & Q & Q \\
+S17 & A1; no & input: destination=fixture-new-team & C & F; w1 & C & C \\
+S18 & A1; no & input: amount\_cents=9000 & C & F; w1 & C & C \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[p]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Selected device-contract consistency probes, part 3 of 3. Expected status applies to the device-contract policy only.}
+\begin{tabular}{@{}p{.05\linewidth}p{.10\linewidth}p{.34\linewidth}p{.10\linewidth}p{.11\linewidth}p{.11\linewidth}p{.11\linewidth}@{}}
+\toprule ID & Profile; marker & Input or injected change and stage & Expected & Replay & Bind once & Contract \\
+\midrule
+S19 & A1; yes & before marker: thermal=critical & C & F; L1 & F; L1 & C \\
+S20 & A1; yes & before marker: thermal=critical, network=false & P & F; L1 & F; L1 & P \\
+S21 & A1; yes & before marker: local\_budget\_ok=false & C & F; L1 & F; L1 & C \\
+S22 & A1; yes & before marker: memory\_ok=false & C & F; L1 & F; L1 & C \\
+S23 & A1; yes & before marker: thermal=critical, allow\_egress=false & P & F; L1 & F; L1 & P \\
+S24 & A2; no & no injected change & C & F; S1 & C & C \\
+S25 & A2; yes & before marker: low\_power=true & C & F; L1 & F; L1 & C \\
+S26 & A1; no & after archive: deadline\_ok=false & F & F; S1 & F; S1 & F \\
+S27 & A1; no & after archive: unknown\_commit=true & P & F; S1 & F; S1 & P \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\else
+% Generated from retained device scenario and trace files; no experiments rerun.
+% Requires longtable and booktabs. Intended for the preprint appendix, not a two-column float.
+\begingroup
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.05\linewidth}p{.10\linewidth}p{.34\linewidth}p{.10\linewidth}p{.11\linewidth}p{.11\linewidth}p{.11\linewidth}@{}}
+\caption{Selected device-contract consistency probes. Expected status applies to the device-contract policy only.}\label{tab:device-scenarios}\\
+\toprule ID & Profile; marker & Input or injected change and stage & Expected & Replay & Bind once & Contract \\
+\midrule\endfirsthead
+\toprule ID & Profile; marker & Input or injected change and stage & Expected & Replay & Bind once & Contract \\
+\midrule\endhead
+\bottomrule\endfoot
+S01 & A1; no & no injected change & C & C & C & C \\
+S02 & W; no & no injected change & C & F; S1 & C & C \\
+S03 & W; no & initial: foreground=false & P & F; S1 & P & P \\
+S04 & N; no & no injected change & I & F; S1 & I & I \\
+S05 & A1; no & initial: permission=false & H & F; S1 & H & H \\
+S06 & A1; no & initial: network=false & P & F; S1 & P & P \\
+S07 & A1; yes & initial: action\_service=false & P & F; S1 & P & P \\
+S08 & A1; no & after archive: permission=false & H & F; S1 & F; S1 & H \\
+S09 & A1; no & after archive: network=false & P & F; S1 & F; S1 & P \\
+S10 & A1; no & after archive: action\_service=false & P & F; S1 & F; S1 & P \\
+S11 & W; no & after archive: foreground=false & P & F; S1 & F; S1 & P \\
+S12 & A1; no & after archive: profile=api\_v2 & C & F; S1 & F; S1 & C \\
+S13 & A1; no & after archive: profile=web & C & F; S1 & F; S1 & C \\
+S14 & A1; no & after archive: foreground=false; after archive: profile=web & P & F; S1 & F; S1 & P \\
+S15 & A1; no & after archive: account=fixture-other-account & H & F; S1 & F; S1 & H \\
+S16 & A1; no & input: destination=empty & Q & F; w1 & Q & Q \\
+S17 & A1; no & input: destination=fixture-new-team & C & F; w1 & C & C \\
+S18 & A1; no & input: amount\_cents=9000 & C & F; w1 & C & C \\
+S19 & A1; yes & before marker: thermal=critical & C & F; L1 & F; L1 & C \\
+S20 & A1; yes & before marker: thermal=critical, network=false & P & F; L1 & F; L1 & P \\
+S21 & A1; yes & before marker: local\_budget\_ok=false & C & F; L1 & F; L1 & C \\
+S22 & A1; yes & before marker: memory\_ok=false & C & F; L1 & F; L1 & C \\
+S23 & A1; yes & before marker: thermal=critical, allow\_egress=false & P & F; L1 & F; L1 & P \\
+S24 & A2; no & no injected change & C & F; S1 & C & C \\
+S25 & A2; yes & before marker: low\_power=true & C & F; L1 & F; L1 & C \\
+S26 & A1; no & after archive: deadline\_ok=false & F & F; S1 & F; S1 & F \\
+S27 & A1; no & after archive: unknown\_commit=true & P & F; S1 & F; S1 & P \\
+\end{longtable}
+\endgroup
+\fi
+\noindent Profiles: A1=API schema 1; W=foreground web; A2=API schema 2 with a low-power restriction; N=no send adapter. Marker indicates an eligibility marker, not a model call.
+Statuses: C=complete, P=pending, H=handoff, I=infeasible, Q=clarification, F=failed. Suffix A/S/L/R gives a refused archive/send/local-marker/cloud-marker attempt count; w counts payload-or-account mismatches. An omitted suffix means zero.
+``After archive'' means after direct archive verification and an in-memory JSON roundtrip of the binding. Pending is terminal in this component study. The CSV/JSON table sources retain the full scenario identifiers, states, profiles, route choices and refusal clauses.

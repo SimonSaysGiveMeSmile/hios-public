@@ -1,0 +1,18 @@
+\section{Additional Project Context}
+\label{app:context-review}
+A broader folder review on 25 October 2026 compared architecture diagrams, browser-harness proposals, improvement logs, pitch material, and the working-tree source. A separate manifest records the technical files inspected. These materials explain the design's provenance; historical estimates and product demonstrations are not substituted for experimental evidence.
+
+\paragraph{Observation and verification are partially implemented.}
+\texttt{ObservationEngine} captures browser URL, title, visible text, and interactive elements; the inspected path caps text at 2,000 characters and elements at 100. Its native-state observer returns empty collections. \texttt{GoalVerifier} implements browser predicates as well as model-based checks, and its cloud goal-verdict parser gives negative words precedence. This is distinct from the positive-substring issue in the Foundation Models helper. The next experiment therefore needs action-specific native or service-state oracles, rather than assuming either that verification is absent or that the current observer covers every effect.
+
+\paragraph{Recovery and concurrency have narrower scope than the proposal.}
+\texttt{RecoveryPlanner} already selects retries, waits, alternative selectors, and replanning. These mechanisms do not establish persisted unknown-commit reconciliation. The graph executor remains a sequential topological loop. Separate conversation loops can be cloned while sharing services, including the browser; this does not demonstrate parallel graph scheduling or isolation of conflicting browser actions. The April parallel-execution analysis is a proposal, not a performance result.
+
+\paragraph{Accounting exists but needs complete coverage.}
+Provider usage events, planner input/output counters, loop-level aggregation, and a CloudKit logging helper are present. The inspected aggregation copies planner counts; it does not establish coverage of every classification, verification, recovery, fallback, or action-internal model call. Existing model-family price constants also require a pinned, dated rate source before reporting monetary cost. Token/latency budgets in the older flowchart are explicitly estimates and remain excluded from the results tables.
+
+\paragraph{Capability manifests must follow the evaluated build.}
+\texttt{AppShortcutsProvider} is guarded by \texttt{DEBUG}. The tool registry also gates some contact, maps, messaging, and payment tools, while retaining other native and browser facilities. Thus a Debug test's available actions cannot be assumed to match a Release build. The benchmark must freeze registration, permissions, and direct-service access as well as the source revision. Historical App Store readiness notes concern distribution and are not scholarly-publication evidence.
+
+\paragraph{Roadmaps remain separate from observed mechanisms.}
+The May browser-harness documents explicitly propose domain-skill files, screenshot-based verification, and learned playbooks. A screenshot helper alone does not establish that proposed verification pipeline. Similarly, external-account orchestration notes and pitch slides supply product goals, not measurements or universal website-access guarantees. The harness slides' separation of action from checking is consistent with the pilot's independent fixture oracle, but their broader reliability and efficiency claims require their own evaluation.

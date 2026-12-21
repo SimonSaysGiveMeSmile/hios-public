@@ -1,0 +1,45 @@
+{
+  "upload_type": "software",
+  "title": "HiOS: A Device-Specific Agent Framework for Intent Graph Execution (research artifact, v0.7.1)",
+  "description": "<p>LLM agents that act on phones and desktops, such as sending messages, booking slots or filing forms, must decide what to do when a write's acknowledgement is lost or ambiguous: trust it, retry, or check first. This research artifact accompanies a technical report that specifies HiOS, a device-specific agent framework that separates a portable intent graph from a plan bound to a device's tools, model interfaces, adapter schemas, authorized scope and verification contracts, and rechecks eligibility before inference, action and resumption. Its most informative executed result is a deterministic, offline recovery study. It enumerates 756 failure conditions (write timing, observation timing, idempotency contract, restart point) and runs each under three recovery policies at query budgets 1, 3 and 6, giving 6,804 traces. Reconciliation retries only after an authoritative absence response. It produced 0 unsafe successes and 0 duplicate effects at every budget, at the cost of pending outcomes (699, 474 and 240) and extra queries. Snapshot retry produced up to 22 duplicate-effect cases. Acknowledgement-only retry produced 360 unsafe successes and 120 duplicate-effect cases. The reconciliation result depends on a fixture guarantee that no delayed write commits after an authoritative absence. A separate check runs extracted native graph code on all 65,536 four-node directed graphs against an oracle. Across 27 author-selected device-contract scenarios, a Python reference makes 0 fixture-refused attempts, against 16 and 23 for two controls. The guards restate the fixture's admission rules, so this contrast is a rule-consistency check, not independent validation. A live-model pilot harness exists but has not been run, and the HiOS app does not implement the framework. Technical report v0.7.1, not peer reviewed. The author works at HiOS Labs Inc.</p><p>Python standard library only, offline, deterministic. <code>make test verify</code> regenerates every study and compares it with the committed results.</p>",
+  "creators": [
+    {
+      "name": "Tian, Jiahe",
+      "affiliation": "HiOS Labs Inc.",
+      "orcid": "0009-0007-8750-287X"
+    }
+  ],
+  "keywords": [
+    "LLM agents",
+    "mobile agents",
+    "on-device agents",
+    "tool calling",
+    "agent reliability",
+    "idempotency",
+    "duplicate side effects",
+    "retry",
+    "reconciliation",
+    "failure recovery",
+    "ambiguous acknowledgement",
+    "intent graphs",
+    "device capability contracts"
+  ],
+  "license": "mit",
+  "version": "0.7.1",
+  "language": "eng",
+  "access_right": "open",
+  "notes": "Research artifact for a technical report that is not peer reviewed. Paper DOI not yet minted; add an isSupplementTo relation to it once it exists. Code is MIT; the paper/ directory (PDF and LaTeX sources) is CC BY 4.0, see paper/LICENSE.",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://hios.app/research/intent-graph-runtime/",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "relation": "isDocumentedBy",
+      "identifier": "https://hios.app/research/intent-graph-runtime/",
+      "scheme": "url"
+    }
+  ]
+}

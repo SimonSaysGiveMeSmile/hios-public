@@ -1,0 +1,28 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[hiosheading] at (0,.6) {A / PER-STEP GENERATIVE CONTROL};
+\node[hiosreason,text width=1.55cm,minimum height=.8cm] (a1) at (.95,0) {Infer next\\action};
+\node[hiosaction,text width=1.55cm,minimum height=.8cm] (a2) at (3.2,0) {Extract};
+\node[hiosreason,text width=1.55cm,minimum height=.8cm] (a3) at (5.45,0) {Infer next\\action};
+\node[hiosaction,text width=1.55cm,minimum height=.8cm] (a4) at (7.7,0) {Store};
+\node[hiosreason,text width=1.55cm,minimum height=.8cm] (a5) at (9.95,0) {Infer next\\action};
+\node[hiosaction,text width=1.55cm,minimum height=.8cm] (a6) at (12.2,0) {Send};
+\node[hioscheck,text width=1.55cm,minimum height=.8cm] (a7) at (14.45,0) {Verify goal};
+\foreach \from/\to in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6,a6/a7}
+  \draw[hiosarrow] (\from)--(\to);
+\node[hiosheading] at (0,-1.05) {B / EXECUTE RESOLVED DECISIONS; REASON AT UNRESOLVED BOUNDARIES};
+\node[hioscheck,text width=2cm,minimum height=.9cm] (b1) at (1.2,-1.9) {Bind template\\and check contract};
+\node[hiosaction,text width=2cm,minimum height=.9cm] (b2) at (4.4,-1.9) {Extract};
+\node[hiosaction,text width=2cm,minimum height=.9cm] (b3) at (7.7,-1.9) {Store};
+\node[hiosaction,text width=2cm,minimum height=.9cm] (b4) at (11,-1.9) {Send};
+\node[hioscheck,text width=2cm,minimum height=.9cm] (b5) at (14.2,-1.9) {Verify goal};
+\foreach \from/\to in {b1/b2,b2/b3,b3/b4,b4/b5}
+  \draw[hiosarrow] (\from)--(\to);
+\node[hiosreason,text width=3.35cm,minimum height=.8cm] (repair) at (6,-3.45)
+  {Resolve new information\\then revalidate the affected fragment};
+\draw[hiossignal] (b2.south) -- ([xshift=.25cm]repair.north west);
+\draw[hiossignal] ([xshift=-.25cm]repair.north east) -- (b3.south);
+\node[hioslabel,anchor=east,text width=3.1cm] at (3.7,-3.45) {Only for new,\\unresolved information};
+\node[hiosnote,anchor=west,text width=6cm] at (9,-3.45)
+  {Required checks remain active.\\Model calls inside actions count toward total cost.};
+\end{tikzpicture}}

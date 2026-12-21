@@ -1,0 +1,58 @@
+\section{Device Model and Intent Contracts}
+\label{sec:model}
+\subsection{Availability is not executability}
+Let $u$ denote a user request, $z_t$ the observed application state, and $r_t$ the resource observation at decision time $t$. We represent resources as
+\begin{equation}
+r_t=(b_t,\ell_t,\theta_t,n_t,m_t,d_t),
+\end{equation}
+where $b_t$ is battery level, $\ell_t$ is low-power mode, $\theta_t$ is the operating system's thermal category, $n_t$ summarizes network conditions, $m_t$ is a memory-pressure signal, and $d_t$ is the remaining deadline. These observations are partial and sometimes delayed. A network path marked available does not prove that an authenticated service request will succeed. Thermal categories are not direct temperature measurements.
+
+The local model is assumed installed and available on the chosen supported devices. Remote credentials are assumed configured. Model inference is distinct from application actions: cloud reasoning can produce a valid local calendar operation, and local reasoning can propose an upload that still requires a remote service. We therefore associate every backend with a capability descriptor covering permissions, supported action schemas, network requirements, foreground requirements, and interface version.
+
+``Without an application API'' means that an action may use another supported control surface, such as an app-owned web view or an exposed system integration. It does not mean arbitrary native-app automation. iOS sandbox restrictions and explicitly exposed services bound the action space~\cite{applesandbox}. Unsupported operations terminate with a clear handoff or an infeasibility result. They are not silently removed from the task.
+
+\subsection{Intent graphs and contracts}
+An execution epoch is a directed acyclic graph $\IR=(V,E)$ with bound inputs $x$, a user-goal specification $g$, and a set of required terminal predicates. Each node $v\in V$ is
+\begin{equation}
+v=(a,I,O,P,Q,C,R,\nu),
+\end{equation}
+where $a$ is a registered action, $I$ and $O$ are input and output types, $P$ and $Q$ are preconditions and observable postconditions, $C$ is its capability requirement, $R$ is a retry and side-effect policy, and $\nu$ identifies its schema and implementation version. Edges carry typed output-to-input references or explicit ordering constraints. A node becomes ready only when its dependencies have committed verified outputs and its guard is satisfied.
+
+A request may initially be underspecified. The compiler must identify missing slots, conflicting constraints, and actions requiring user authorization. It may ask for clarification or produce a bounded partial plan. It must not infer a recipient or destructive scope solely to make a graph executable. Goal predicates also require review: a perfectly executed graph can still encode the wrong interpretation of the user's intent.
+
+The DAG describes one finite epoch, not the entire lifetime of an agent. Unknown UI state, newly returned service data, and conditional branches can require another epoch. Retrying an action is an executor state transition, not an edge that introduces a cycle into the current DAG. This distinction permits acyclic dependency validation without pretending that real interaction has no feedback.
+
+Figure~\ref{fig:receipt-graph} instantiates these definitions for a receipt task. The recipient is explicit, a saved-record check precedes sending, and separate local and remote predicates are needed to satisfy the complete goal. These dependencies do not imply that graph branches are currently executed in parallel.
+
+\ifacmformat\else
+\input{figures/receipt-graph-figure}
+\fi
+
+\input{sections/device-contract}
+
+\subsection{Costs, quality, and feasibility}
+At a decision boundary the controller chooses an option $o$ from direct execution, validated reuse, local inference, cloud inference, or deferral. An option also identifies its action backend and verification procedure. Feasibility is a mask
+\begin{equation}
+\mathcal{F}_t=\{o:\operatorname{Feasible}(o,\mathcal D_t,s_t)=1\},
+\end{equation}
+where $\mathcal D_t$ is the current device execution profile and $s_t=(z_t,r_t,p_t,f_t)$ includes the current permission and foreground observations. The predicate excludes unsupported permissions, unreachable required services, invalid contracts, and prohibited resource states. Conditions that cannot be established become uncertainty, not evidence of feasibility. The specified runtime checks the mask again immediately before a side effect.
+
+Among feasible execution options, a candidate controller minimizes
+\begin{equation}
+\widehat{J}_{\mathcal D}(o)=
+w_E\frac{\widehat{E}(o)}{E_0}+
+w_L\frac{\widehat{L}(o)}{L_0}+
+w_T\frac{\widehat{T}(o)}{T_0}+
+w_C\frac{\widehat{C}_{\$}(o)}{C_0},
+\label{eq:cost}
+\end{equation}
+subject to a target lower confidence bound on task completion, a deadline, and the user's resource limits. $\widehat{E}$ estimates device energy, $\widehat{L}$ elapsed latency, $\widehat{T}$ token expenditure, and $\widehat{C}_{\$}$ remote inference charges. Positive reference quantities $E_0,L_0,T_0,C_0$ make the units explicit. Weights and limits are fixed before evaluation and sensitivity is reported. Device energy and cloud charges are distinct quantities; neither represents total environmental impact.
+
+The estimates belong to calibration $\rho$ for a declared device/software configuration. Reusing a task graph does not authorize transferring another device's latency or energy estimates. Missing or stale calibration triggers a declared fallback rule and an ``uncalibrated'' trace field, not an invented cost prediction. The executed reference policy tests eligibility and rebinding; it does not instantiate this calibrated objective.
+
+For a fragment, estimates include its continuation, observation, verification, and likely repair costs. Greedy selection on only the next model call could prefer an apparently cheap action that makes the rest of the graph expensive or impossible. Our proposed initial policy uses a bounded remaining-graph estimate; a one-step policy is an ablation. Predictions and confidence bounds are empirical approximations. This formulation does not prove a real-world completion guarantee.
+
+Deferral is represented separately from successful execution. It requires a reason, an expiry or resumption condition, and a durable description of outstanding obligations. A task cannot become ``successful'' merely because the controller avoided its expensive part. Evaluation distinguishes complete, failed, infeasible, pending, and handed-off outcomes under a common deadline.
+
+\subsection{Token accounting}
+We count local and remote input and output tokens separately, including planning, verification, repair, and repeated context. Counts are associated with model and tokenizer versions; tokens from different tokenizers are not interchangeable units of compute. When a platform does not expose token counts, an estimate is labeled as an estimate and character/byte counts and model-call counts are also retained. Reused cached inputs and provider billing categories are recorded when exposed. ``No new generated tokens'' for a deterministic action does not mean zero computation or zero energy.

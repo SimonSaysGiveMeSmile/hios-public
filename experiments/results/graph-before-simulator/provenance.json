@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "HiOS/Services/Tool.swift": "f3bfdb40a45a2a8d03f17aa67cbeb26d35f2a4b58a76b19bc3810b6e28b19301",
+    "HiOS/Services/HiOS/TaskNode.swift": "d433881257427152cc83890e9b000ab2e349df1c979fc33bad87ca317786e1ca",
+    "HiOS/Services/HiOS/TaskGraph.swift": "43b3beb9ce0e15888bb24ba948382fb0d5e5f5b6756b6182292f8e95f2d38bd5"
+  },
+  "harness_sha256": "455c07cf0738dea494d3ceecfd22f7a07edff17abb9b6582844fa34dd05bef21",
+  "compile_command": [
+    "xcrun",
+    "swiftc",
+    "-O",
+    "-module-cache-path",
+    "build/experiments/graph-before-simulator/module-cache",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk",
+    "-target",
+    "arm64-apple-ios26.0-simulator",
+    "build/experiments/graph-before-simulator/main.swift",
+    "-o",
+    "build/experiments/graph-before-simulator/graph-check"
+  ],
+  "run_command": [
+    "xcrun",
+    "simctl",
+    "spawn",
+    "B54DD98E-FB84-4002-87C3-CD400FABE16A",
+    "build/experiments/graph-before-simulator/graph-check",
+    "build/experiments/graph-before-simulator"
+  ],
+  "xcode": "Xcode 27.1\nBuild version 27A9275"
+}

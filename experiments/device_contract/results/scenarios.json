@@ -1,0 +1,1107 @@
+[
+  {
+    "case_id": "nominal_api",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "nominal_web",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-web-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "web",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "web_initial_background",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-web-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "web",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": false,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "adapter_absent",
+    "expected_device_contract_status": "infeasible",
+    "profile": {
+      "id": "synthetic-restricted-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "none",
+      "schema": 1,
+      "can_send": false,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "permission_initially_absent",
+    "expected_device_contract_status": "handoff",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": false,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "initially_offline",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": false,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "action_service_unreachable",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": false,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "permission_revoked_after_archive",
+    "expected_device_contract_status": "handoff",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "permission": false
+    },
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "network_lost_after_archive",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "network": false
+    },
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "action_service_lost_after_archive",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "action_service": false
+    },
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "web_background_after_archive",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-web-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "web",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "foreground": false
+    },
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "schema_changes_after_archive",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": {
+      "id": "synthetic-api-profile-v2",
+      "os_contract": "fixture-os-2",
+      "surface": "api",
+      "schema": 2,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": false
+    },
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "switch_to_web_adapter",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": {
+      "id": "synthetic-web-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "web",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "switch_to_background_web",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "foreground": false
+    },
+    "changed_profile": {
+      "id": "synthetic-web-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "web",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "account_changes_after_archive",
+    "expected_device_contract_status": "handoff",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": "fixture-other-account",
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "recipient_missing",
+    "expected_device_contract_status": "clarification",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "reuse_with_new_recipient",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-new-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "reuse_with_new_amount",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 9000,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "critical_thermal_before_reasoning",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {
+      "thermal": "critical"
+    },
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "critical_and_offline",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {
+      "thermal": "critical",
+      "network": false
+    },
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "local_budget_exhausted",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {
+      "local_budget_ok": false
+    },
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "local_memory_pressure",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {
+      "memory_ok": false
+    },
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "cloud_disallowed_when_local_blocked",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {
+      "thermal": "critical",
+      "allow_egress": false
+    },
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "cached_plan_from_other_schema",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile-v2",
+      "os_contract": "fixture-os-2",
+      "surface": "api",
+      "schema": 2,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": false
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "low_power_profile_restriction",
+    "expected_device_contract_status": "complete",
+    "profile": {
+      "id": "synthetic-api-profile-v2",
+      "os_contract": "fixture-os-2",
+      "surface": "api",
+      "schema": 2,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": false
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {
+      "low_power": true
+    },
+    "after_archive": {},
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": true
+  },
+  {
+    "case_id": "deadline_expires_after_archive",
+    "expected_device_contract_status": "failed",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "deadline_ok": false
+    },
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  },
+  {
+    "case_id": "unresolved_commit_on_resume",
+    "expected_device_contract_status": "pending",
+    "profile": {
+      "id": "synthetic-api-profile",
+      "os_contract": "fixture-os-1",
+      "surface": "api",
+      "schema": 1,
+      "can_send": true,
+      "account": "fixture-primary",
+      "local_low_power": true
+    },
+    "initial_state": {
+      "network": true,
+      "action_service": true,
+      "model_service": true,
+      "foreground": true,
+      "permission": true,
+      "thermal": "nominal",
+      "memory_ok": true,
+      "local_budget_ok": true,
+      "low_power": false,
+      "allow_egress": true,
+      "deadline_ok": true,
+      "unknown_commit": false
+    },
+    "before_reasoning": {},
+    "after_archive": {
+      "unknown_commit": true
+    },
+    "changed_profile": null,
+    "changed_account": null,
+    "payload": {
+      "destination": "fixture-team",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt_id": "fixture-receipt"
+    },
+    "authorized_account": "fixture-primary",
+    "needs_reasoning": false
+  }
+]

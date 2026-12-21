@@ -1,0 +1,31 @@
+# generated outputs
+out/
+out-*/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX byproducts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.xdv
+
+# OS
+.DS_Store
+
+# local secrets guard
+api-keys.json
+*.local.json
+.env

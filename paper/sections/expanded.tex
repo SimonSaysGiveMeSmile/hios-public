@@ -1,0 +1,56 @@
+\section{Expanded Recovery Methods and Sensitivity}
+\label{app:expanded}
+The exploratory version 0.2 protocol and executable fixture are stored separately from the unchanged version 0.1 pilot. The protocol was written before executing this expanded matrix, but was not preregistered and does not define a held-out confirmatory study. The Python 3.14.7 implementation ran on the macOS host. It makes no model calls. Fifteen targeted contract tests exercise delayed commits, expired keys, incorrect payloads, restart boundaries, budget exhaustion, and deliberately corrupted inputs to the independent analyzer. All passed. Independence here means separate code paths, not external authorship or peer validation.
+
+\subsection{Complete condition matrix}
+The 14 write schedules are normal operation; dropped responses before commit once, twice, or persistently; dropped responses after commit once or persistently; acknowledgement without a write once or persistently; an incorrect amount, destination, or currency; explicit rejection; a delayed commit with a lost response; and an acknowledgement before a delayed commit. Conditions described as ``once,'' payload errors, rejection, and delayed commits affect the first actual service dispatch; later dispatches are normal. The persistent schedules affect every dispatch.
+
+The six query schedules are immediately authoritative; one stale empty response; three stale empty responses; one unavailable response; three unavailable responses; and permanent unavailability. The finite stale/unavailable schedules become authoritative afterward. Stale absence never authorizes a retry for either verifying policy. An authoritative snapshot reports current rows separately from a \emph{settled} flag, which certifies that no outstanding request for the action key can later commit. There are no external writers in this fixture.
+
+Server idempotency has three settings: absent, durable for the entire run, and expiring two logical ticks after an accepted commit. Dispatches and queries each advance the logical clock by one tick. A delayed write commits three ticks after its dispatch. Deduplication is checked at commit, with an expiring key valid strictly before its expiry tick. These are declared sensitivity parameters, not estimates of any real service's retention period or network latency. The audit drains outstanding writes after executor return; these final ticks do not consume controller queries and do not represent measured response time.
+
+The restart factor is no interruption, interruption after checkpointing but before the first dispatch, or interruption after dispatch before the response can update the checkpoint. The first interruption consumes a reservation but performs no service write. Each interrupted continuation rereads its checkpoint. No actual operating-system kill, power failure, storage corruption, concurrent writer, or background iOS execution is tested. Three reservation attempts and the same query budget apply to all policies. Query budgets of one, three, and six are reported separately; the acknowledgement-only control does not use queries and consequently repeats identical behavior across these budget settings.
+
+\subsection{Outcomes by write condition}
+Table~\ref{tab:expanded-faults} retains every write stratum. Each row contains 54 combinations of query schedule, idempotency, and restart per policy at three queries. The delayed-write rows illustrate why an accurate current snapshot alone does not authorize a non-idempotent retry. Permanent outages and exhausted observation budgets remain pending rather than being excluded from success denominators.
+
+\begin{table*}[t]
+\centering
+\caption{Per-write-condition outcomes at three queries; 54 cases per row and policy. Reconciliation has zero unsafe successes and duplicates in every row. Snapshot duplicates and acknowledgement unsafe successes are shown as additional diagnostics; complete outcomes for all policies are in the CSV artifact.}
+\label{tab:expanded-faults}
+\input{tables/expanded-faults}
+\end{table*}
+
+With immediately authoritative queries, reconciliation verifies 66/126 cases (52.4\%). With one stale or unavailable response it verifies 54/126 (42.9\%) in each stratum. Three initial stale responses, three initial unavailable responses, and permanent unavailability each produce zero verified completions within a three-query budget. Each of these strata has 123 pending cases and three observed rejections. Thus the pooled 23.0\% completion rate depends strongly on the chosen uniform weighting of observation failures. It must not be interpreted as deployment accuracy.
+
+\subsection{Resource accounting and budget sensitivity}
+Table~\ref{tab:expanded-costs} counts all actual dispatches and queries, including pending and failed cases. Dispatch reservations are logged separately; a reservation interrupted before dispatch is not counted as a network operation. One query and one dispatch are given equal weight only for this transparent operation-count diagnostic. Their real latency, price, and energy need not be equal. The analysis supplies no basis for converting these counts to tokens, milliseconds, or joules.
+
+\begin{table*}[t]
+\centering
+\caption{All-attempt operation counts at three queries. The per-completion denominator is verified completions, while the numerator includes operations from every assigned case. These counts are not measured computational cost.}
+\label{tab:expanded-costs}
+\input{tables/expanded-costs}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\input{figures/recovery-budget}
+\ifacmformat
+\Description{Two plots show query budgets of one, three, and six. Reconciliation verified completion rises from 2.4 to 23.0 to 46.0 percent, while operations per assigned case rise from 1.74 to 3.77 to 5.29. Snapshot retry follows a similar curve with duplicate effects. Acknowledgement retry is unchanged because it performs no queries.}
+\fi
+\caption{Sensitivity to the query budget over the same 756 conditions per policy. Lines connect the three evaluated budgets; they do not imply a fitted continuous response. Costs include every case. The left panel alone would hide the observation overhead shown on the right.}
+\label{fig:recovery-budget}
+\end{figure*}
+
+At six queries, snapshot retry verifies 338 cases, with 228 pending, 190 detected failures, and 22 duplicate-effect cases; it declares no unsafe success. Reconciliation verifies ten additional cases, avoids these 22 duplicate effects, and uses 4,002 total operations compared with 4,038. This is a conditional fixture result, not evidence that reconciliation is universally cheaper. The strict settlement contract, fixed delay, bounded fault schedules, single action, and known payload limit external validity. Workflow composition, real API behavior, human-intent ambiguity, and inference-based verification remain outside the executed study.
+
+\subsection{Reproduction}
+From an extracted verification artifact, run the following commands. The runner and analyzer use only the Python standard library. Rendering emits vector TikZ figures and LaTeX tables from the resulting counts; compilation additionally needs the manuscript's LaTeX packages.
+\begin{lstlisting}
+python3 -m unittest discover -s experiments/expanded -v
+python3 experiments/expanded/recovery.py --out rerun
+python3 experiments/expanded/analyze.py --out rerun
+python3 experiments/expanded/render.py --results rerun --paper rendered
+\end{lstlisting}
+The artifact includes the protocol, full traces, one outcome row per condition and policy, factor-wise summaries, budget summaries, environment information, and file hashes. No confidence intervals or significance tests are reported for this fully enumerated artificial domain. A future sample of workflows must use family-aware uncertainty rather than treating these factorial or nested budget runs as independent observations.

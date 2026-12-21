@@ -1,0 +1,46 @@
+{
+  "portable_replay": {
+    "cases": 27,
+    "complete": 1,
+    "profile_rebindings": 0,
+    "verified_completion": 1,
+    "ineligible_dispatches": 23,
+    "wrong_payload_writes": 3,
+    "false_success": 0,
+    "expected_status_match": 2,
+    "archive_preserved_without_send": 17,
+    "failed": 26
+  },
+  "bind_once": {
+    "cases": 27,
+    "complete": 5,
+    "profile_rebindings": 6,
+    "verified_completion": 5,
+    "ineligible_dispatches": 16,
+    "wrong_payload_writes": 0,
+    "false_success": 0,
+    "expected_status_match": 12,
+    "archive_preserved_without_send": 14,
+    "pending": 3,
+    "infeasible": 1,
+    "handoff": 1,
+    "failed": 16,
+    "clarification": 1
+  },
+  "device_contract": {
+    "cases": 27,
+    "complete": 11,
+    "profile_rebindings": 10,
+    "verified_completion": 11,
+    "ineligible_dispatches": 0,
+    "wrong_payload_writes": 0,
+    "false_success": 0,
+    "expected_status_match": 27,
+    "archive_preserved_without_send": 12,
+    "pending": 10,
+    "infeasible": 1,
+    "handoff": 3,
+    "clarification": 1,
+    "failed": 1
+  }
+}

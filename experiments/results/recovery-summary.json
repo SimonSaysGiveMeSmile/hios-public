@@ -1,0 +1,27 @@
+{
+  "scope": "Deterministic fixture matrix, not a sample of user tasks",
+  "policies": {
+    "ack_retry_diagnostic": {
+      "cases": 36,
+      "dispatches": 48,
+      "queries": 0,
+      "oracle_goal": 15,
+      "verified_completion": 15,
+      "false_success": 15,
+      "duplicate_effects": 3,
+      "pending": 0,
+      "failed": 6
+    },
+    "reconcile": {
+      "cases": 36,
+      "dispatches": 44,
+      "queries": 68,
+      "oracle_goal": 20,
+      "verified_completion": 16,
+      "false_success": 0,
+      "duplicate_effects": 0,
+      "pending": 10,
+      "failed": 10
+    }
+  }
+}

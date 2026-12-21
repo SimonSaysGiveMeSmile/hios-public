@@ -1,0 +1,34 @@
+# HiOS: A Device-Specific Agent Framework for Intent Graph Execution
+
+> Research artifact (code, fixtures, traces, LaTeX sources and PDF) for the technical report "HiOS: A Device-Specific Agent Framework for Intent Graph Execution", v0.7.1, by Jiahe Tian (HiOS Labs Inc., ORCID 0009-0007-8750-287X). Not peer reviewed. The author works at HiOS Labs Inc., the company behind the HiOS app.
+
+When an LLM agent's write (a message, booking, form or payment) gets a lost or ambiguous acknowledgement, should it trust it, retry, or check first? This repository answers that question for a deterministic, offline SQLite fixture: 756 enumerated failure conditions (write timing x observation timing x idempotency contract x restart point), three recovery policies, query budgets 1, 3 and 6, 6,804 traces, each checked by a separate analyzer at return and after all writes settle. It also contains a 27-scenario device-contract rule-consistency fixture, an exhaustive check of extracted Swift graph code over all 65,536 four-node directed graphs, and a live-model harness that has never been run. Python standard library only; `make test verify` regenerates everything and compares it with the committed results.
+
+## Key results, with their limits
+
+- Reconciliation (retry only after an authoritative absence response): 0 unsafe successes and 0 duplicate effects at budgets 1, 3 and 6. Cost: 699, 474 and 240 pending outcomes; 39, 108 and 168 failures. Verified 18, 174 and 348 of 756.
+- Snapshot retry (check state, retry if absent): 0 unsafe successes but 4, 18 and 22 duplicate-effect cases, because an earlier in-flight write can land after the check. Verified 18, 166 and 338.
+- Acknowledgement-only retry: 360 unsafe successes and 120 duplicate-effect cases at every budget; verified 234.
+- Limit: reconciliation's result depends on a fixture guarantee that no delayed write commits after an authoritative absence response. Many real services do not give it. Conditions are enumerated and synthetic, not samples or user success rates; time is logical ticks.
+- Device contract: 0, 16 and 23 fixture-refused attempts for the reference and two controls across 27 author-selected scenarios. This holds by construction (the guards restate the fixture's rules); it is a rule-consistency check, not evidence that the approach prevents violations.
+- Graph code: all 65,536 four-node directed graphs checked against an oracle on macOS and an iOS Simulator; 2/5 malformed-input probes passed before a focused patch, 5/5 after.
+- Not shown: no live-model results, no native app integration (the HiOS app does not implement the framework), no token, latency, battery or energy savings, no independent review.
+
+## Files
+
+- [README.md](README.md): overview, quickstart, result tables, limits
+- [experiments/expanded/](experiments/expanded/): expanded recovery study; results/budget-summary.csv holds the headline numbers
+- [experiments/recovery.py](experiments/recovery.py), [experiments/analyze.py](experiments/analyze.py): 72-trace recovery pilot; results in experiments/results/
+- [experiments/device_contract/](experiments/device_contract/): device-contract rule-consistency fixture; mutate.py is a post hoc coverage check not in the report (v0.7 or v0.7.1)
+- [experiments/source-snapshots/](experiments/source-snapshots/), [experiments/run_graph.py](experiments/run_graph.py): Swift graph check (needs Xcode)
+- [experiments/real_models/](experiments/real_models/): live-model harness only, never run live, no results
+- [paper/HiOS-v0.7.1.pdf](paper/HiOS-v0.7.1.pdf) and paper/*.tex: the report and its sources
+- [tools/verify.py](tools/verify.py): compares regenerated outputs with committed results
+
+## How to cite
+
+Tian, Jiahe. "HiOS: A Device-Specific Agent Framework for Intent Graph Execution." Technical report v0.7.1, HiOS Labs Inc., November 2026. Not peer reviewed. https://hios.app/research/intent-graph-runtime/
+
+Machine-readable: [CITATION.cff](CITATION.cff), [codemeta.json](codemeta.json), [.zenodo.json](.zenodo.json). Landing page: https://hios.app/research/intent-graph-runtime/
+
+The limits are part of the result: the device-contract contrast is not validation, the live-model harness has no results, and the 0-duplicate result is not a guarantee outside this fixture.

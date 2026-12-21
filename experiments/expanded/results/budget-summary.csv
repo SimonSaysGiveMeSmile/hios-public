@@ -1,0 +1,10 @@
+query_budget,policy,cases,dispatches,queries,reservations,goal_at_return,goal_after_settlement,verified_completion,unsafe_success,false_success_at_return,post_return_violation,duplicate_effects,pending,failed,pending_with_goal,operations
+1,ack_retry,756,1332,0,1584,306,294,234,360,312,48,120,126,36,24,1332
+1,reconcile,756,579,738,831,132,210,18,0,0,0,0,699,39,192,1317
+1,snapshot_retry,756,591,738,843,144,206,18,0,0,0,4,699,39,188,1329
+3,ack_retry,756,1332,0,1584,306,294,234,360,312,48,120,126,36,24,1332
+3,reconcile,756,828,2025,1080,288,306,174,0,0,0,0,474,108,132,2853
+3,snapshot_retry,756,882,2013,1134,292,288,166,0,0,0,18,468,122,122,2895
+6,ack_retry,756,1332,0,1584,306,294,234,360,312,48,120,126,36,24,1332
+6,reconcile,756,1044,2958,1296,378,390,348,0,0,0,0,240,168,42,4002
+6,snapshot_retry,756,1110,2928,1362,368,368,338,0,0,0,22,228,190,30,4038

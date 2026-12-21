@@ -1,0 +1,62 @@
+\input{sections/pilot}
+\input{sections/expanded}
+\input{sections/device-scenarios}
+\input{sections/evaluation-detailed}
+
+\ifacmformat
+\section{Additional Design Illustrations}
+\input{figures/receipt-graph-figure}
+\input{figures/resource-policy-figure}
+\input{figures/recovery-figure}
+
+\section{Evaluation Overview}
+The expanded study diagram is provided here to retain the complete illustration set within the main-content page limit.
+\input{figures/evaluation-figure}
+\fi
+
+\section{Example Action Contract}
+This illustrative schema shows an action after argument binding. It is a proposed representation, not the current Swift serialization. The output reference is resolved only after the producing node has committed. The example does not establish an implemented remote service.
+\begin{lstlisting}
+{
+  "id": "send_total",
+  "action": "fixture.message.send",
+  "schema_version": 1,
+  "inputs": {
+    "destination": "test-team",
+    "total": {"from": "extract.total"}
+  },
+  "requires": ["network", "test-account"],
+  "preconditions": ["destination_confirmed"],
+  "postconditions": ["message_found_by_key"],
+  "effect": "remote_write",
+  "retry": {
+    "mode": "reconcile_before_retry",
+    "max_attempts": 2,
+    "idempotency_key": "task-id/node-id"
+  },
+  "conflict_domain": "test-team-outbox"
+}
+\end{lstlisting}
+
+\section{Trace and Outcome Requirements}
+Each trace should retain a task and instance identifier, workflow family, device/OS/build identifiers, model identifiers, tool-registry version, skill-library version, and assignment to baseline and condition. Each event records monotonic time, the active node and attempt, capability decisions, resource observations, inference location, token-count provenance, tool outcome, verification evidence, and checkpoint state. Sensitive content can be replaced with fixture identifiers; necessary scientific fields should not be dropped silently.
+
+The task outcome record distinguishes \emph{complete}, \emph{failed}, \emph{infeasible}, \emph{pending}, and \emph{handed off}. It also retains the separate oracle verdict and whether the runtime itself claimed success. This supports direct measurement of false success. A successful retry contributes its entire attempt history to costs. A lost trace is a missing observation whose cause and frequency must be reported, not a failed or successful task by default.
+
+\section{Source Audit Map}
+The audit uses paths relative to the iOS repository. A machine-readable manifest in the manuscript project records full SHA-256 hashes and the observed repository HEAD. The paths identify evidence for the implementation discussion; they do not constitute a public source release.
+\begin{description}
+\item[Planner.] \path{HiOS/Services/HiOS/HiOSPlannerService.swift}: native classification, deterministic paths, model planning, and fallback.
+\item[Executor.] \path{HiOS/Services/HiOS/HiOSAgentLoop.swift}: workflow lookup, topological execution, verification paths, and workflow recording.
+\item[Graph types.] \path{HiOS/Services/HiOS/TaskGraph.swift} and \path{HiOS/Services/HiOS/TaskNode.swift}: dependencies, node fields, and verification criteria.
+\item[Local model.] \path{HiOS/Services/FoundationModelService.swift}: generation wrapper and text-based verification helper.
+\item[Memory.] \path{HiOS/Services/WorkflowManager.swift} and \path{HiOS/Models/WorkflowTemplate.swift}: stored tool sequences and text-based matching.
+\item[Context.] \path{HiOS/Services/SystemContextService.swift}: device context including battery level.
+\item[Evaluation scaffold.] \path{HiOSTests/HeadlessAgentRunnerTests.swift}: opt-in headless execution and response-based pass criteria.
+\end{description}
+
+\input{sections/context-review}
+
+\section{From Architecture Diagrams to Executable Claims}
+The existing architecture documents communicate an intent--plan--execute--verify loop. That loop is a useful conceptual basis, but a diagram alone does not establish typed contracts, parallel scheduling, or adaptation to changing resources. Older flow descriptions and newer source paths are not fully aligned: a local helper's historical role differs from current native routing, and a graph can be executed sequentially. For this manuscript, source inspection determines implementation status; the new runtime diagram describes the proposed design. These two evidence levels should remain separate as the application evolves.
+

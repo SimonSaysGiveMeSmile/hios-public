@@ -1,0 +1,31 @@
+\section{Introduction}
+\label{sec:introduction}
+An agent's next action depends on the device executing it. A procedure that can send a receipt through a supported API may need a foreground web adapter on another installation, and may become ineligible after a permission change, application suspension, or disconnection. Even when an on-device foundation model is available, the model cannot create a missing tool, restore network reachability, or guarantee that an interrupted write did not commit. A mobile agent framework must therefore connect semantic planning to the capabilities and current conditions of a specific execution environment.
+
+We propose HiOS as a \emph{device-specific agent framework}. It separates a portable intention---the user's goal, arguments, dependencies, and required outcomes---from a device-bound execution plan. The framework specializes that plan to supported adapters, software interfaces, permissions, and verification evidence, then rechecks its eligibility as device and service conditions change. iOS is the motivating platform and prototype context; the specification does not establish implementation on other operating systems.
+
+Consider ``save this receipt and send the total to my team.'' Once the receipt fields and authorized recipient are explicit, local persistence and transmission are ordinary operations with checkable outcomes. The same intended outcome can require different adapters, foreground conditions, and retry rules on different devices. HiOS aims to execute these resolved parts without repeated generative decisions while returning to inference only when semantics, observation, or adapter binding remains unresolved. Device-specific execution is the central mechanism; reduced inference expenditure is a hypothesis to test.
+
+We study a setting in which a compatible on-device foundation model is available and remote model credentials are already configured. These assumptions remove installation and credential acquisition from the research problem. They do not imply that either model can solve every task, that a remote endpoint is reachable, or that an application is permitted to control another application. The operating system's supported interfaces remain a hard boundary.
+
+Our proposed unit of execution is a finite \emph{intent graph}: a dependency graph of typed actions and explicit verification obligations, instantiated from the user's request. A graph can be constructed using inference, bound from a reusable template, or assembled from known operations. Its executor performs resolved actions without requiring a new generative decision at every step. An outer control loop observes execution and resource changes, requests additional reasoning when necessary, and constructs a new graph fragment when an observation reveals information that was unavailable earlier.
+
+Figure~\ref{fig:reasoning-boundaries} illustrates the proposed change in control flow. The intended reduction is in repeated decisions whose inputs and contracts are already resolved; extraction, verification, or repair can still require inference and must remain in the cost accounting.
+
+\begin{figure*}[t]
+\centering
+\input{figures/reasoning-boundaries}
+\ifacmformat
+\Description{Two schematic execution paths. Per-step control alternates inference with extraction, storage, and sending. A validated graph binds the known decisions and invokes new reasoning only when an observation leaves a decision unresolved. Both paths retain required verification.}
+\fi
+\caption{Where new reasoning enters execution. This is a conceptual comparison, not a timing trace or a measured token reduction. Spacing does not encode cost. Per-action checks are omitted from the drawing for clarity; the compared systems must satisfy the same verification obligations.}
+\label{fig:reasoning-boundaries}
+\end{figure*}
+
+This separation is not, by itself, a new research contribution. ReAct established an influential reasoning--action loop~\cite{react}; LLMCompiler organizes function calls using dependencies~\cite{llmcompiler}; mobile and computer agents already learn or retrieve reusable procedures~\cite{mobilegpt,mobileagente,cuaskill,mobiagent}. More recent systems reduce the frequency of large-model decisions~\cite{clawmobile,jevmobile}, while HybridFlow routes subtasks in a dependency graph across edge and cloud resources~\cite{hybridflow}. A defensible contribution must therefore go beyond ``use a DAG,'' ``reuse workflows,'' or ``choose local versus cloud.''
+
+The central question is: \emph{Which parts of a resolved agent procedure remain valid on a particular device as its capabilities, permissions, resources, and reachable services change?} A second question asks whether maintaining this validity is cheaper than repeatedly replanning, after accounting for binding, monitoring, verification, and repair.
+
+The paper specifies three connected elements: a device execution profile and compatibility contract; a specialization and preflight procedure intended to preserve verified work while rebinding or deferring affected nodes; and an executable consistency study with trace-based checks. Separate supporting studies test the native prototype's extracted graph definitions and a single-action recovery fixture. These three implementations are not composed into one runtime. The contribution is a framework specification and bounded reference behavior; general semantic planning, calibrated resource optimization, and end-to-end iOS integration require further evaluation.
+
+The native HiOS application supplies a planner, graph representation, sequential executor, verification paths, and workflow records. We use \emph{HiOS framework} for the specification and Python reference, and \emph{native prototype} for that application. The reference implements a restricted binding/admission boundary, not the complete specified runtime. The accompanying verification archive and Appendix~\ref{app:device-scenarios} expose the executed probes and their assumptions; integration remains future work.

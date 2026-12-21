@@ -1,0 +1,26 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[hioscheck,text width=14.8cm,minimum height=.65cm] at (7.65,.25)
+ {\textbf{Bound goal:} Save receipt $R$ locally; send its verified total to the explicitly specified recipient $T$.};
+\node[hiosbox,text width=1.8cm,minimum height=.9cm] (source) at (1,-1.55) {Read source\\receipt $R$};
+\node[hiosreason,text width=2.05cm,minimum height=.9cm] (extract) at (4,-1.55) {Extract fields\\Check amount\\and currency};
+\node[hiosaction,text width=2cm,minimum height=.85cm] (store) at (7.5,-.95) {Store receipt};
+\node[hioscheck,text width=2cm,minimum height=.85cm] (local) at (10.75,-.95) {Check saved\\record};
+\node[hioscheck,text width=1.8cm,minimum height=.85cm] (goal) at (14,-.95) {Goal satisfied};
+\node[hiosaction,text width=2cm,minimum height=.85cm] (bind) at (7.5,-2.55) {Bind message\\to $T$};
+\node[hiosaction,text width=2cm,minimum height=.85cm] (send) at (10.75,-2.55) {Send with\\service API};
+\node[hioscheck,text width=1.8cm,minimum height=.85cm] (remote) at (14,-2.55) {Check sent\\record};
+\draw[hiosarrow] (source)--(extract);
+\draw[hiosarrow] (extract.east) -- ++(.45,0) |- (store.west);
+\draw[hiosarrow] (extract.east) -- ++(.45,0) |- (bind.west);
+\draw[hiosarrow] (store)--(local);
+\draw[hiosarrow] (local)--(goal);
+\draw[hiosarrow] (bind)--(send);
+\draw[hiosarrow] (local)--node[hioslabel,right] {saved first} (send);
+\draw[hiosarrow] (send)--(remote);
+\draw[hiosarrow] (remote)--(goal);
+\node[hiospending,text width=14.8cm,align=left,minimum height=1.25cm] at (7.65,-4.05)
+ {\textbf{Send contract}\quad Input: amount, currency, recipient.\quad Output: sent-record identifier.\\
+  Pre: saved record, authorization, reachable service.\quad Post: queried record matches content and recipient.\\
+  Retry: reconcile uncertain attempts; proceed only under the backend's retry rule.};
+\end{tikzpicture}}

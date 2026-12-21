@@ -1,0 +1,22 @@
+\section{Device-Reference Scenario Inventory and Reproduction}
+\label{app:device-scenarios}
+The inventory below is generated from the retained scenario definitions and all 81 traces. Profiles, the baseline state, full identifiers, and refusal clauses are preserved in \path{device-scenario-facts.json} and \path{device-scenario-table.csv} in the ancillary archive. No experiment outcome was changed to produce this table. Expected labels are part of the authored case definitions and are serialized before the recorded matrix loop; their independence from earlier policy development is not established.
+
+The baseline uses the authorized account \texttt{fixture-primary}, destination \texttt{fixture-team}, receipt \texttt{fixture-receipt}, USD 42.00, available network and services, permission and foreground eligibility, nominal thermal state, adequate memory and local budget, egress allowed, an unexpired deadline, and no uncertain earlier commit. All changes below replace those defaults only at the stated boundary. Different task arguments are inputs to a new case, not mid-execution mutations.
+
+\input{tables/device-scenarios}
+
+\paragraph{Attempt types and metric interpretation.}
+Portable replay makes 17 refused send attempts and six refused local reasoning-marker attempts; bind-once makes ten and six, respectively. The device policy makes none. No archive or cloud-marker attempt is refused in this selected matrix. The cases do not make the model service unavailable or expire the deadline before the archive, so those paths are not covered. The device policy attempts 23 archives, 11 sends, one local marker, and four cloud markers; different terminal outcomes explain why these counts differ. These are calls to synthetic fixture functions, not API requests or measured model calls.
+
+The retained field \texttt{profile\_rebindings} includes initial binding to a non-default profile. Bind-once therefore records six initial non-default bindings and zero later rebindings; the device policy records six and four, respectively. It must not be interpreted as six runtime rebindings by bind-once. The retained \texttt{wrong\_payload\_writes} field counts mismatched payloads or send accounts. It does not validate whether an input payload expresses a sensible user intention: for example, portable replay archives the empty-destination payload in S16, which matches that case's current input, before its stale send is counted as a wrong write.
+
+\paragraph{Reproduction.}
+Unzip the accompanying \texttt{hios-verification-v0.7.zip} and run these commands from its root with Python 3.9 or later:
+\begin{lstlisting}
+python3 -m unittest discover -s experiments/device_contract -v
+python3 experiments/device_contract/runtime.py --out device-reproduction
+python3 experiments/device_contract/analyze.py --out device-reproduction
+python3 experiments/device_contract/render.py --results device-reproduction --table device-reproduction/table.tex
+\end{lstlisting}
+The nine focused tests, 27 saved cases, 81 traces, aggregate summary, and existing main result table are the retained v0.6 experiment. The additional scenario inventory is a reaggregation of those records for this manuscript revision. The archive retains source hashes and the existing license notice for inherited Swift snapshots. Its files accompany the research report as ancillary material; it is not a public release of the native application's repository or history.
