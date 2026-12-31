@@ -14,8 +14,13 @@ When an LLM agent's write (a message, booking, form or payment) gets a lost or a
 - Graph code: all 65,536 four-node directed graphs checked against an oracle on macOS and an iOS Simulator; 2/5 malformed-input probes passed before a focused patch, 5/5 after.
 - Not shown: no live-model results, no native app integration (the HiOS app does not implement the framework), no token, latency, battery or energy savings, no independent review.
 
+## Framework
+
+`hios/` is a dependency-free Python package that combines the intent graph, device contract and recovery rule into one runtime. It is newer than report v0.7.1 and is not described in it. `tests/test_studies.py` checks it against the committed results of all three studies. It has been tested only on fixtures: no live model, phone or real service.
+
 ## Files
 
+- [docs/FRAMEWORK.md](docs/FRAMEWORK.md): guide to the `hios` package, with a tutorial, a paper-to-code map and limits
 - [README.md](README.md): overview, quickstart, result tables, limits
 - [experiments/expanded/](experiments/expanded/): expanded recovery study; results/budget-summary.csv holds the headline numbers
 - [experiments/recovery.py](experiments/recovery.py), [experiments/analyze.py](experiments/analyze.py): 72-trace recovery pilot; results in experiments/results/

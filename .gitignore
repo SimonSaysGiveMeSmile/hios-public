@@ -29,3 +29,8 @@ __pycache__/
 api-keys.json
 *.local.json
 .env
+
+# Packaging
+build/
+dist/
+*.egg-info/

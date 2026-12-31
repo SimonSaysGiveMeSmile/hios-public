@@ -3,9 +3,9 @@ PYTHON ?= python3
 OUT ?= out
 export PYTHONDONTWRITEBYTECODE := 1
 
-.PHONY: all test reproduce verify figure paper clean
+.PHONY: all test framework demo reproduce verify figure paper clean
 
-all: test verify
+all: test framework verify
 
 ## test: run the four unit-test suites (8 pilot, 15 expanded, 9 device-contract, 23 harness)
 test:
@@ -13,6 +13,14 @@ test:
 	$(PYTHON) -m unittest discover -s experiments/expanded -v
 	$(PYTHON) -m unittest discover -s experiments/device_contract -v
 	$(PYTHON) -m unittest discover -s experiments/real_models -v
+
+## framework: test the hios package, including against the committed results of all three studies (~20 s)
+framework:
+	$(PYTHON) -m unittest discover -s tests -t . -v
+
+## demo: offline, crash and recovery with the hios package (a few seconds)
+demo:
+	$(PYTHON) -m hios demo
 
 ## reproduce: regenerate pilot, expanded study, device contract and mutation check into out/ (~20-30 s)
 reproduce:

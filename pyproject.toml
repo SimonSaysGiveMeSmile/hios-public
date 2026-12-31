@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hios"
+description = "Carry out an agent's plan on a real device without doing anything twice by accident"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jiahe Tian" }]
+keywords = ["LLM agents", "mobile agents", "tool calling", "idempotency", "reconciliation", "intent graph"]
+dynamic = ["version"]
+
+[project.urls]
+Paper = "https://hios.app/research/intent-graph-runtime/"
+Source = "https://github.com/SimonSaysGiveMeSmile/hios-public"
+
+[project.scripts]
+hios = "hios.__main__:main"
+
+[tool.setuptools]
+packages = ["hios"]
+
+[tool.setuptools.dynamic]
+version = { attr = "hios.__version__" }

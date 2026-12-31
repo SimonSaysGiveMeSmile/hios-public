@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render docs/budget.svg from experiments/expanded/results/budget-summary.csv.
 
-Standard library only. Two panels share the x axis (query budget 1, 3, 6):
-verified completions and duplicate-effect cases, per policy. Every bar carries
+Standard library only. Three panels share both axes (query budget 1, 3, 6):
+verified completions, false claims of success and duplicate-effect cases, per policy. Every bar carries
 its value as a text label, and the README repeats the numbers as a table.
 """
 import argparse
@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 POLICIES = [("reconcile", "Reconciliation", 1), ("snapshot_retry", "Snapshot retry", 2),
             ("ack_retry", "Acknowledgement retry", 3)]
 BUDGETS = ["1", "3", "6"]
-PANELS = [("verified_completion", "Verified completions (of 756)", 400),
-          ("duplicate_effects", "Duplicate-effect cases (of 756)", 140)]
+PANELS = [("verified_completion", "Said done, and it was", 400),
+          ("unsafe_success", "Said done, and it was not", 400),
+          ("duplicate_effects", "Did it more than once", 400)]
 
 STYLE = """
   .surface { fill: #fcfcfb; }
@@ -49,12 +50,12 @@ def render(rows):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
            f'height="{height}" role="img" aria-labelledby="title desc">',
            '<title id="title">Retry versus reconciliation by query budget</title>',
-           '<desc id="desc">Verified completions and duplicate-effect cases for three recovery policies at '
+           '<desc id="desc">Verified completions, unsafe successes and duplicate-effect cases for three recovery policies at '
            'query budgets 1, 3 and 6, from 756 enumerated failure conditions per policy and budget. '
-           'Reconciliation has 0 duplicate-effect cases at every budget.</desc>',
+           'Reconciliation has 0 unsafe successes and 0 duplicate-effect cases at every budget.</desc>',
            f"<style>{STYLE}</style>", f'<rect class="surface" width="{width}" height="{height}"/>',
-           '<text class="t1" x="24" y="34" font-size="18" font-weight="600">Retry is not recovery: '
-           'outcomes by query budget</text>',
+           '<text class="t1" x="24" y="34" font-size="18" font-weight="600">What happens after '
+           'a lost answer, by recovery policy</text>',
            '<text class="t2" x="24" y="56" font-size="13">756 enumerated failure conditions per policy and '
            'budget in an offline SQLite fixture. Synthetic, not live-model results.</text>']
     lx = 24
@@ -62,17 +63,17 @@ def render(rows):
         out.append(f'<rect class="s{slot}" x="{lx}" y="72" width="12" height="12" rx="2"/>')
         out.append(f'<text class="t2" x="{lx + 18}" y="82" font-size="13">{label}</text>')
         lx += 18 + 7 * len(label) + 28
-    panel_w, top, base = 420, 120, 360
+    panel_w, top, base = 256, 120, 360
     for index, (field, title, vmax) in enumerate(PANELS):
-        x0 = 48 + index * (panel_w + 60)
+        x0 = 54 + index * (panel_w + 50)
         out.append(f'<text class="t1" x="{x0}" y="{top - 14}" font-size="14" font-weight="600">{title}</text>')
-        step = 100 if vmax > 200 else 40
+        step = 100
         for tick in range(0, vmax + 1, step):
             y = base - (base - top) * tick / vmax
             out.append(f'<line class="grid" x1="{x0}" x2="{x0 + panel_w}" y1="{y:.1f}" y2="{y:.1f}" stroke-width="1"/>')
             out.append(f'<text class="t2" x="{x0 - 6}" y="{y + 4:.1f}" font-size="11" text-anchor="end">{tick}</text>')
         group_w = panel_w / len(BUDGETS)
-        bar_w = 30
+        bar_w = 22
         for b_index, budget in enumerate(BUDGETS):
             gx = x0 + b_index * group_w + (group_w - 3 * bar_w - 4) / 2
             for p_index, (policy, _, slot) in enumerate(POLICIES):
@@ -85,8 +86,8 @@ def render(rows):
             out.append(f'<text class="t2" x="{x0 + b_index * group_w + group_w / 2:.1f}" y="{base + 18}" '
                        f'font-size="12" text-anchor="middle">budget {budget}</text>')
         out.append(f'<line class="axis" x1="{x0}" x2="{x0 + panel_w}" y1="{base}" y2="{base}" stroke-width="1"/>')
-    out.append(f'<text class="t2" x="24" y="{height - 30}" font-size="12">Query budget = observation queries '
-               'allowed per condition. Acknowledgement retry makes no queries, so its bars repeat.</text>')
+    out.append(f'<text class="t2" x="24" y="{height - 30}" font-size="12">Cases out of 756. Budget = lookups allowed. '
+               'Cases left pending or reported failed are not drawn; a duplicate can also appear in another panel.</text>')
     out.append(f'<text class="t2" x="24" y="{height - 12}" font-size="12">'
                'Source: experiments/expanded/results/budget-summary.csv</text>')
     out.append("</svg>")
