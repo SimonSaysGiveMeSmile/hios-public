@@ -45,15 +45,7 @@ service was tested. The zero depends on the service being able to prove that an 
 
 The report studied the parts separately. The `hios` package joins them into one runtime:
 
-```mermaid
-flowchart LR
-    G["Intent graph<br/>what should happen"] --> O["Look at the device<br/>allowed right now?"]
-    O -->|yes| J["Write down<br/>the attempt"] --> A["Act"] --> L["Look: did it<br/>really happen?"]
-    O -->|not now| P["Keep it<br/>for later"]
-    L -->|once, and correct| C["Done"]
-    L -->|provably not| O
-    L -->|cannot tell| P
-```
+![How one action is carried out: look at the device, write the attempt down, act, look again. Retry only if it provably did not happen; otherwise keep it for later.](docs/loop.svg)
 
 See it survive a dead network and a killed process:
 

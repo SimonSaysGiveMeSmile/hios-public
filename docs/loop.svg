@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-labelledby="t d">
+<title id="t">How the HiOS runtime carries out one action</title>
+<desc id="d">Take an action from the intent graph, look at the device, write the attempt down, act, then look again. If it happened once and correctly it is done. If it provably did not happen, go back and look at the device. If it is not allowed now, or nobody can tell, keep it for later.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.bg{fill:#fcfcfb}.b{fill:#fff;stroke:#a9a8a2}.k{fill:#2a78d6;stroke:none}.a{fill:none;stroke:#52514e;stroke-width:1.5}.h{fill:#52514e}.t1{fill:#0b0b0b}.t2{fill:#52514e}.w{fill:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.b{fill:#262624;stroke:#6b6a64}.k{fill:#2a78d6}.a{stroke:#c3c2b7}.h{fill:#c3c2b7}.t1{fill:#f0efec}.t2{fill:#c3c2b7}}</style>
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0,0L8,4L0,8Z"/></marker></defs>
+<rect class="bg" width="960" height="250"/>
+<rect class="b" x="20" y="60" width="160" height="58" rx="8"/><text class="t1" x="100.0" y="85" font-size="14" font-weight="600" text-anchor="middle">Intent graph</text><text class="t2" x="100.0" y="104" font-size="12" text-anchor="middle">what should happen</text>
+<rect class="b" x="210" y="60" width="160" height="58" rx="8"/><text class="t1" x="290.0" y="85" font-size="14" font-weight="600" text-anchor="middle">Look at the device</text><text class="t2" x="290.0" y="104" font-size="12" text-anchor="middle">allowed right now?</text>
+<rect class="b" x="400" y="60" width="160" height="58" rx="8"/><text class="t1" x="480.0" y="85" font-size="14" font-weight="600" text-anchor="middle">Write it down</text><text class="t2" x="480.0" y="104" font-size="12" text-anchor="middle">before acting</text>
+<rect class="b" x="590" y="60" width="160" height="58" rx="8"/><text class="t1" x="670.0" y="85" font-size="14" font-weight="600" text-anchor="middle">Act</text><text class="t2" x="670.0" y="104" font-size="12" text-anchor="middle">send, save, book</text>
+<rect class="b" x="780" y="60" width="160" height="58" rx="8"/><text class="t1" x="860.0" y="85" font-size="14" font-weight="600" text-anchor="middle">Look again</text><text class="t2" x="860.0" y="104" font-size="12" text-anchor="middle">did it happen?</text>
+<rect class="k" x="780" y="175" width="160" height="58" rx="8"/><text class="w" x="860.0" y="200" font-size="14" font-weight="600" text-anchor="middle">Done</text><text class="w" x="860.0" y="219" font-size="12" text-anchor="middle">once, and correct</text>
+<rect class="b" x="400" y="175" width="160" height="58" rx="8"/><text class="t1" x="480.0" y="200" font-size="14" font-weight="600" text-anchor="middle">Keep it for later</text><text class="t2" x="480.0" y="219" font-size="12" text-anchor="middle">and say what is owed</text>
+<path class="a" d="M180,89H208" marker-end="url(#m)"/>
+<path class="a" d="M370,89H398" marker-end="url(#m)"/>
+<path class="a" d="M560,89H588" marker-end="url(#m)"/>
+<path class="a" d="M750,89H778" marker-end="url(#m)"/>
+<path class="a" d="M860,118V173" marker-end="url(#m)"/>
+<text class="t2" x="868" y="150" font-size="12" text-anchor="start">yes</text>
+<path class="a" d="M860,60V28H290V58" marker-end="url(#m)"/>
+<text class="t2" x="575" y="20" font-size="12" text-anchor="middle">provably not: safe to try again</text>
+<path class="a" d="M290,118V204H398" marker-end="url(#m)"/>
+<text class="t2" x="298" y="150" font-size="12" text-anchor="start">not now</text>
+<path class="a" d="M810,118V146H480V173" marker-end="url(#m)"/>
+<text class="t2" x="645" y="139" font-size="12" text-anchor="middle">cannot tell</text>
+</svg>
