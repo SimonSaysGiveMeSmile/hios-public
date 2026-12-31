@@ -26,12 +26,16 @@ jobs:
 
   framework:
     name: Framework (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.12", "3.14"]
+        python: ["3.12", "3.14"]
+        os: [ubuntu-latest]
+        include:
+          - python: "3.9"
+            os: ubuntu-24.04  # the newest image that still offers 3.9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
